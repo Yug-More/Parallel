@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="530" viewBox="0 0 960 530" role="img" aria-labelledby="title desc">
+  <title id="title">Parallel system architecture</title>
+  <desc id="desc">The React client calls the authorized FastAPI modular monolith. Collaboration, knowledge and run controls share SQLAlchemy persistence with a separate leased worker. Optional read-only GitHub and bounded model adapters require opt-in.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526578"/></marker>
+    <style>
+      text{font-family:system-ui,-apple-system,Segoe UI,sans-serif;fill:#192630}
+      .small{font-size:13px;fill:#46596a}
+      .label{font-size:17px;font-weight:650}
+      .eyebrow{font-size:11px;letter-spacing:1.8px;font-weight:700;fill:#536574}
+      .box{fill:#fff;stroke:#c5d0d9;stroke-width:1.4}
+      .line{fill:none;stroke:#526578;stroke-width:1.8;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect x="1" y="1" width="958" height="528" rx="16" fill="#f2f5f7" stroke="#c5d0d9"/>
+  <rect x="26" y="22" width="5" height="22" rx="2" fill="#ef343c"/>
+  <text x="43" y="39" class="eyebrow">PARALLEL / SYSTEM MAP</text>
+  <rect x="318" y="57" width="324" height="57" rx="9" class="box"/>
+  <text x="480" y="81" text-anchor="middle" class="label">React workspace</text>
+  <text x="480" y="101" text-anchor="middle" class="small">Vite · browser session</text>
+  <path d="M480 114V140" class="line"/>
+  <rect x="34" y="142" width="892" height="180" rx="12" fill="#e5edf0" stroke="#91a8b5" stroke-width="1.5"/>
+  <text x="54" y="164" class="eyebrow">FASTAPI / MODULAR MONOLITH</text>
+  <rect x="54" y="175" width="852" height="38" rx="6" fill="#d2e4e6" stroke="#82a6ad"/>
+  <text x="480" y="199" text-anchor="middle" class="label">Live session · origin checks · workspace authorization</text>
+  <rect x="54" y="229" width="268" height="75" rx="7" class="box"/>
+  <text x="70" y="254" class="label">Collaboration</text>
+  <text x="70" y="278" class="small">Tasks · conversations · members</text>
+  <rect x="346" y="229" width="268" height="75" rx="7" class="box"/>
+  <text x="362" y="254" class="label">Project knowledge</text>
+  <text x="362" y="278" class="small">Sources · decisions · retrieval</text>
+  <rect x="638" y="229" width="268" height="75" rx="7" class="box"/>
+  <text x="654" y="254" class="label">Run controls</text>
+  <text x="654" y="278" class="small">Plans · approvals · receipts</text>
+  <path d="M480 322V351" class="line"/>
+  <rect x="286" y="354" width="388" height="75" rx="9" fill="#fff" stroke="#7895a5" stroke-width="1.6"/>
+  <text x="480" y="380" text-anchor="middle" class="label">SQLAlchemy persistence</text>
+  <text x="480" y="403" text-anchor="middle" class="small">SQLite / PostgreSQL · Alembic migrations</text>
+  <rect x="34" y="354" width="222" height="75" rx="9" class="box"/>
+  <text x="49" y="380" class="label">Separate worker</text>
+  <text x="49" y="403" class="small">Leases · revalidation</text>
+  <path d="M256 383H284" class="line"/>
+  <path d="M286 409H258" class="line"/>
+  <rect x="704" y="354" width="222" height="75" rx="9" class="box"/>
+  <text x="719" y="380" class="label">Native effects</text>
+  <text x="719" y="403" class="small">Approved tasks + receipt</text>
+  <path d="M674 391H702" class="line"/>
+  <rect x="34" y="460" width="892" height="45" rx="8" fill="#f8fafb" stroke="#a6b5c0" stroke-dasharray="5 4"/>
+  <text x="480" y="487" text-anchor="middle" class="small">Optional API / worker adapters · read-only GitHub knowledge · bounded model / embedding requests</text>
+</svg>

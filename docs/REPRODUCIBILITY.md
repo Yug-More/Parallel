@@ -4,13 +4,27 @@ Validation date: 9 November 2026 (America/Los_Angeles). See [final validation](F
 
 ## Local installation
 
-Follow the [README](../README.md#run-locally) with Python 3.12/3.13 and Node 22.12+. Install pinned requirements and `npm ci`; migrate before starting API/worker. Both processes must use the same database and signing configuration. A new checkout requires `npx playwright install chromium` before browser tests. No provider credentials are required for the core workflows.
+Follow the [README](../README.md#quick-start) with Python 3.12/3.13 and Node 22.12+. Install pinned requirements and `npm ci`; migrate before starting API/worker. Both processes must use the same database and signing configuration. A new checkout requires `npx playwright install chromium` before browser tests. No provider credentials are required for the core workflows.
 
 ## Docker
 
 The [Compose file](../backend/docker-compose.yml) builds a nonroot Python image, starts PostgreSQL 16 with a named volume, starts the API only after database health, migrates before serving, and starts the worker only after API readiness confirms the schema. HTTP is bound to loopback; PostgreSQL is not published. API/worker share one environment mapping. The frontend runs separately. This is a local development profile, not production deployment.
 
-Use the generated private environment file and commands in the README. Preserve that file and the named volume across stops. Never use `down -v` against needed data. Existing databases require backup, tested restoration and a disposable migration rehearsal before upgrade. No schema/backfill is introduced by this release.
+Generate a new private environment file for a disposable stack from the repository root:
+
+```bash
+python3 - <<'PYCONFIG'
+import os
+import secrets
+
+values = {"SECRET_KEY": secrets.token_urlsafe(48), "POSTGRES_PASSWORD": secrets.token_hex(24)}
+with open("/tmp/parallel-demo.env", "x", opener=lambda path, flags: os.open(path, flags, 0o600)) as output:
+    output.write("".join(f"{key}={value}\n" for key, value in values.items()))
+PYCONFIG
+docker compose --env-file /tmp/parallel-demo.env -f backend/docker-compose.yml -p parallel-demo up --build -d --wait
+```
+
+Run the frontend separately using the local instructions. Preserve that file and the named volume across stops. Never use `down -v` against needed data. Existing databases require backup, tested restoration and a disposable migration rehearsal before upgrade. No schema/backfill is introduced by this release.
 
 Run `python3 scripts/compose_smoke.py` only against a disposable local stack at port 8000. It creates two synthetic accounts, a workspace, a task and a document; waits for actual extraction and a delegated handoff; replays the same run key; checks another account cannot read tasks, documents or the run. Polling is bounded to 60 seconds. Failures exit nonzero. It retains records for inspection and never calls a provider.
 
