@@ -4,25 +4,18 @@ Current Phase 10–12 behavior: [trained intelligence, selected evidence and ope
 
 All domain data belongs to a workspace. SQLAlchemy models are in `backend/models.py`; Alembic revisions are the only schema-change mechanism. SQLite enables foreign keys on every application connection. PostgreSQL 16 is exercised in CI. Timestamps are stored as timezone-naive UTC and serialized with a UTC offset.
 
-```mermaid
-erDiagram
-    users ||--o{ workspace_memberships : joins
-    workspaces ||--|{ workspace_memberships : authorizes
-    workspaces ||--o{ messages : contains
-    workspaces ||--o{ tasks : contains
-    tasks ||--o{ task_dependencies : depends_on
-    workspaces ||--o{ decisions : contains
-    decisions ||--|{ decision_revisions : preserves
-    decision_revisions ||--o{ decision_sources : cites
-    users ||--o{ auth_sessions : authenticates
-    workspaces ||--o{ agent_runs : scopes
-    users ||--o{ agent_runs : initiates
-    agent_runs ||--o{ agent_runs : delegates
-    agent_runs ||--o{ run_events : records
-    agent_runs ||--o| approvals : requests
-    approvals |o--o| messages : publishes
-    workspaces ||--o{ workspace_visits : bookmarks
-```
+## Relationship map
+
+![Selected physical relationships for membership, messages, task prerequisites, decision and document revisions, agent runs, report approvals and task receipts.](assets/readme/data-model.svg)
+
+[Open the ER diagram](assets/readme/data-model.svg) · [SQLAlchemy definitions](../backend/models.py) · [Migration history](../backend/migrations/versions)
+
+Each row traces selected foreign keys. Repeated table names refer to the same table. A circle means zero is allowed, a bar means one and a crow’s foot means many. The diagram shows database cardinalities. For example, the application adds an owner membership when creating a workspace. The foreign key alone cannot force a workspace to have a member.
+
+- Both task dependency links include `workspace_id`. The upper link identifies the dependent `task_id` and the lower identifies `depends_on_id`. The server separately rejects cycles.
+- A decision source points to one revision through `(workspace_id, decision_id, revision)`. Its `kind` and `source_id` identify a polymorphic target resolved by [application code](../backend/provenance.py).
+- The two links back to `agent_runs` are independent. A parent can have several children. A failed predecessor can have at most one immediate retry. Both references include the workspace.
+- Both approval tables use a unique `run_id` within a composite workspace/run foreign key. Publication can reference one message. Task creation records resource IDs inside `action_proposals.receipt`. There is no receipt table for task execution.
 
 ## Existing collaboration records
 
@@ -58,19 +51,7 @@ Before upgrading user data, stop HTTP and worker writers, verify a native backup
 
 ## Connected knowledge and native actions (0005–0009)
 
-```mermaid
-erDiagram
-    workspaces ||--o{ documents : owns
-    documents ||--|{ document_revisions : versions
-    document_revisions ||--o{ document_passages : extracts
-    users ||--o{ document_revisions : uploads
-    workspaces ||--o{ repository_connections : authorizes
-    repository_connections ||--o{ repository_syncs : queues
-    repository_connections ||--o{ imported_records : imports
-    workspaces ||--o{ knowledge_answers : retains
-    agent_runs ||--o| action_proposals : proposes
-    action_proposals ||--o{ tasks : creates_with_receipt
-```
+A workspace can have multiple repository connections and saved knowledge answers. Each repository sync and imported record references one connection through `(workspace_id, connection_id)`. Answer evidence stores source references and fingerprints in JSON. [Evidence flow](ARCHITECTURE.md#evidence-flow)
 
 `documents` has an optimistic current version and archive state. `document_revisions` preserves uploader, filename, title, content hash, durable state/lease and nullable raw bytes; its same-workspace FK and unique document/version prevent mixed ownership/duplicate revisions. `document_passages` stores stable revision/ordinal text with a composite same-workspace FK. Raw content becomes null after terminal extraction. Current visibility is enforced by joins to the ready revision and unarchived parent, not a stale client index.
 
@@ -78,7 +59,7 @@ erDiagram
 
 `knowledge_answers` stores question, mode/provider model, request idempotency, state, bounded claims and exact evidence reference fingerprints. Reads re-resolve evidence before displaying claims. No stored evidence snapshot bypasses source authorization/revocation.
 
-`action_proposals` is separate from legacy `approvals`; its only enabled action is `create_task_plan`. The run FK is same-workspace and unique. Exact payload/hash, owner, expiry, state and JSON resource receipt support at-most-once execution under the workspace lock. The relationship to created tasks in the diagram represents immutable receipt IDs, not an additional task FK column. Task creation does not alter any existing task status.
+`action_proposals` is separate from legacy `approvals`; its only enabled action is `create_task_plan`. The run FK is same-workspace and unique. Exact payload/hash, owner, expiry, state and JSON resource receipt support at-most-once execution under the workspace lock. Task creation does not alter any existing task status.
 
 `workspaces.knowledge_epoch` defaults to zero; generated `messages.knowledge_epoch` is nullable so preexisting/human messages retain compatibility. Run contexts bind an epoch in JSON. `worker_heartbeats` stores opaque worker ID, running/stopped state and last seen time; it is operational telemetry rather than workspace content.
 

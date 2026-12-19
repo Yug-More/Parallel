@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="668" viewBox="0 0 360 668" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Parallel runtime containers</title><desc id="desc">The React client calls FastAPI. The API and a separate polling Python worker use the same SQL database. Optional integrations have dashed borders.</desc>
+<rect x="0.5" y="0.5" width="359" height="667" rx="6" fill="#ffffff" stroke="#d4dee8" stroke-width="1.2"/>
+<rect x="14" y="18" width="332" height="72" rx="4" fill="#ebf3ff" stroke="#174f90" stroke-width="1.2"/>
+<text x="180" y="47" font-size="17" fill="#174f90" font-weight="700" text-anchor="middle">React client  /  Vite</text>
+<text x="180" y="69" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Workspace, evidence, runs and approvals</text>
+<polyline points="41,90 41,134" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(41 134) rotate(90)" fill="#48637d"/>
+<text x="58" y="117" font-size="15" fill="#40566e" font-weight="400" text-anchor="start">HTTP + JSON  ·  session cookie</text>
+<rect x="14" y="135" width="332" height="193" rx="4" fill="#f4f7fb" stroke="#48637d" stroke-width="1.2"/>
+<text x="30" y="164" font-size="18" fill="#174f90" font-weight="700" text-anchor="start">FastAPI  /  modular monolith</text>
+<polyline points="14,178 346,178" fill="none" stroke="#bccbda" stroke-width="1"/>
+<text x="30" y="204" font-size="15" fill="#14283f" font-weight="400" text-anchor="start">Validate input and live sessions</text>
+<text x="30" y="228" font-size="15" fill="#14283f" font-weight="400" text-anchor="start">Lock writes and check membership</text>
+<text x="30" y="252" font-size="15" fill="#14283f" font-weight="400" text-anchor="start">Tasks, decisions, search, runs, approvals</text>
+<rect x="26" y="267" width="308" height="46" rx="3" fill="#ffffff" stroke="#174f90" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="180" y="296" font-size="15" fill="#174f90" font-weight="400" text-anchor="middle">Optional  ·  cited answers, embeddings</text>
+<rect x="14" y="456" width="332" height="193" rx="4" fill="#f4f7fb" stroke="#48637d" stroke-width="1.2"/>
+<text x="30" y="485" font-size="18" fill="#00695e" font-weight="700" text-anchor="start">Python worker  /  worker.py</text>
+<polyline points="14,499 346,499" fill="none" stroke="#bccbda" stroke-width="1"/>
+<text x="30" y="525" font-size="15" fill="#14283f" font-weight="400" text-anchor="start">Lease runs and ingest documents</text>
+<text x="30" y="549" font-size="15" fill="#14283f" font-weight="400" text-anchor="start">Check child results, context and authority</text>
+<text x="30" y="573" font-size="15" fill="#14283f" font-weight="400" text-anchor="start">Apply plans or publish reports</text>
+<rect x="26" y="588" width="308" height="46" rx="3" fill="#ffffff" stroke="#00695e" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="180" y="617" font-size="15" fill="#00695e" font-weight="400" text-anchor="middle">Optional  ·  GitHub reads, index jobs</text>
+<polyline points="41,328 41,364" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(41 364) rotate(90)" fill="#48637d"/>
+<text x="58" y="352" font-size="15" fill="#40566e" font-weight="400" text-anchor="start">SQLAlchemy  ·  read and write</text>
+<polyline points="41,456 41,420" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(41 420) rotate(-90)" fill="#48637d"/>
+<text x="58" y="443" font-size="15" fill="#40566e" font-weight="400" text-anchor="start">SQLAlchemy  ·  claim and commit</text>
+<rect x="14" y="365" width="332" height="54" rx="4" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="180" y="387" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">SQLite or PostgreSQL</text>
+<text x="180" y="407" font-size="14" fill="#ffffff" font-weight="400" text-anchor="middle">Shared schema  ·  Alembic migrations</text>
+<style>@media (prefers-color-scheme: dark) {
+[fill="#14283f"] { fill: #e6edf3 }
+[stroke="#14283f"] { stroke: #e6edf3 }
+[fill="#40566e"] { fill: #b4c4d5 }
+[fill="#174f90"] { fill: #8ac1ff }
+[stroke="#174f90"] { stroke: #8ac1ff }
+[fill="#00695e"] { fill: #6fdfc5 }
+[stroke="#00695e"] { stroke: #6fdfc5 }
+[fill="#48637d"] { fill: #90a9c2 }
+[stroke="#48637d"] { stroke: #90a9c2 }
+[stroke="#bccbda"] { stroke: #51667d }
+[fill="#f4f7fb"] { fill: #192332 }
+[fill="#ebf3ff"] { fill: #112d4a }
+[fill="#ffffff"] { fill: #101822 }
+[stroke="#d4dee8"] { stroke: #394858 }
+}</style>
+</svg>

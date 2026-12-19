@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Local coordinator contracts</title><desc id="desc">Handoff joins Status and Dependencies. Delivery joins Plan and Research. Only a root can persist a proposal. Applying it requires separate owner approval.</desc>
+<rect x="0.5" y="0.5" width="359" height="639" rx="6" fill="#ffffff" stroke="#d4dee8" stroke-width="1.2"/>
+<rect x="14" y="14" width="332" height="59" rx="4" fill="#ebf3ff" stroke="#174f90" stroke-width="1.2"/>
+<text x="180.0" y="38" font-size="14" fill="#174f90" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">local.handoff.v1</text>
+<text x="180.0" y="60" font-size="14" fill="#14283f" font-weight="400" text-anchor="middle">Queued parent and two child runs</text>
+<polyline points="40,73 40,98" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(40 98) rotate(90)" fill="#48637d"/>
+<polyline points="40,99 40,200" fill="none" stroke="#14283f" stroke-width="4"/>
+<rect x="68" y="86" width="224" height="59" rx="4" fill="#ebf3ff" stroke="#174f90" stroke-width="1.2"/>
+<text x="180.0" y="110" font-size="14" fill="#174f90" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">local.status.v1</text>
+<text x="180.0" y="132" font-size="14" fill="#14283f" font-weight="400" text-anchor="middle">Task counts and decisions</text>
+<polyline points="42,116 67,116" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(67 116) rotate(0)" fill="#48637d"/>
+<polyline points="292,116 318,116" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(318 116) rotate(0)" fill="#48637d"/>
+<rect x="68" y="154" width="224" height="59" rx="4" fill="#ebf3ff" stroke="#174f90" stroke-width="1.2"/>
+<text x="180.0" y="178" font-size="14" fill="#174f90" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">local.dependencies.v1</text>
+<text x="180.0" y="200" font-size="14" fill="#14283f" font-weight="400" text-anchor="middle">Blockers and ready work</text>
+<polyline points="42,184 67,184" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(67 184) rotate(0)" fill="#48637d"/>
+<polyline points="292,184 318,184" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(318 184) rotate(0)" fill="#48637d"/>
+<polyline points="320,99 320,200" fill="none" stroke="#14283f" stroke-width="4"/>
+<polyline points="320,200 320,246" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(320 246) rotate(90)" fill="#48637d"/>
+<text x="180" y="234" font-size="14" fill="#40566e" font-weight="400" text-anchor="middle">Both complete · fingerprints match</text>
+<rect x="14" y="247" width="332" height="59" rx="4" fill="#ffffff" stroke="#174f90" stroke-width="1.2"/>
+<text x="180" y="270" font-size="17" fill="#174f90" font-weight="700" text-anchor="middle">Handoff report</text>
+<text x="180" y="292" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Child facts and source IDs</text>
+<rect x="14" y="326" width="332" height="59" rx="4" fill="#e9f7f4" stroke="#00695e" stroke-width="1.2"/>
+<text x="180.0" y="350" font-size="14" fill="#00695e" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">local.delivery.v1</text>
+<text x="180.0" y="372" font-size="14" fill="#14283f" font-weight="400" text-anchor="middle">Queued parent and two child runs</text>
+<polyline points="40,385 40,410" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(40 410) rotate(90)" fill="#48637d"/>
+<polyline points="40,411 40,512" fill="none" stroke="#14283f" stroke-width="4"/>
+<rect x="68" y="398" width="224" height="59" rx="4" fill="#e9f7f4" stroke="#00695e" stroke-width="1.2"/>
+<text x="180.0" y="422" font-size="14" fill="#00695e" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">local.plan.v1</text>
+<text x="180.0" y="444" font-size="14" fill="#14283f" font-weight="400" text-anchor="middle">Explicit steps, up to five</text>
+<polyline points="42,428 67,428" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(67 428) rotate(0)" fill="#48637d"/>
+<polyline points="292,428 318,428" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(318 428) rotate(0)" fill="#48637d"/>
+<rect x="68" y="466" width="224" height="59" rx="4" fill="#e9f7f4" stroke="#00695e" stroke-width="1.2"/>
+<text x="180.0" y="490" font-size="14" fill="#00695e" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">local.research.v1</text>
+<text x="180.0" y="512" font-size="14" fill="#14283f" font-weight="400" text-anchor="middle">Source excerpts or abstention</text>
+<polyline points="42,496 67,496" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(67 496) rotate(0)" fill="#48637d"/>
+<polyline points="292,496 318,496" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(318 496) rotate(0)" fill="#48637d"/>
+<polyline points="320,411 320,512" fill="none" stroke="#14283f" stroke-width="4"/>
+<polyline points="320,512 320,558" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(320 558) rotate(90)" fill="#48637d"/>
+<text x="180" y="546" font-size="14" fill="#40566e" font-weight="400" text-anchor="middle">Both complete · fingerprints match</text>
+<rect x="14" y="559" width="332" height="59" rx="4" fill="#ffffff" stroke="#00695e" stroke-width="1.2"/>
+<text x="180" y="582" font-size="17" fill="#00695e" font-weight="700" text-anchor="middle">Delivery report</text>
+<text x="180" y="604" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Plus a proposal if steps remain</text>
+<style>@media (prefers-color-scheme: dark) {
+[fill="#14283f"] { fill: #e6edf3 }
+[stroke="#14283f"] { stroke: #e6edf3 }
+[fill="#40566e"] { fill: #b4c4d5 }
+[fill="#174f90"] { fill: #8ac1ff }
+[stroke="#174f90"] { stroke: #8ac1ff }
+[fill="#00695e"] { fill: #6fdfc5 }
+[stroke="#00695e"] { stroke: #6fdfc5 }
+[fill="#48637d"] { fill: #90a9c2 }
+[stroke="#48637d"] { stroke: #90a9c2 }
+[fill="#ebf3ff"] { fill: #112d4a }
+[fill="#e9f7f4"] { fill: #10332f }
+[fill="#ffffff"] { fill: #101822 }
+[stroke="#d4dee8"] { stroke: #394858 }
+}</style>
+</svg>

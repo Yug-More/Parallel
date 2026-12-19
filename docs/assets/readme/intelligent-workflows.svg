@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="838" height="384" viewBox="0 0 838 384" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Local coordinator contracts</title><desc id="desc">Handoff joins Status and Dependencies. Delivery joins Plan and Research. Only a root can persist a proposal. Applying it requires separate owner approval.</desc>
+<rect x="0.5" y="0.5" width="837" height="383" rx="6" fill="#ffffff" stroke="#d4dee8" stroke-width="1.2"/>
+<rect x="18" y="84" width="193" height="61" rx="4" fill="#ebf3ff" stroke="#174f90" stroke-width="1.2"/>
+<text x="114.5" y="108" font-size="15" fill="#174f90" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">local.handoff.v1</text>
+<text x="114.5" y="130" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Queued parent</text>
+<polyline points="211,114 244,114" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(244 114) rotate(0)" fill="#48637d"/>
+<polyline points="246,68 246,161" fill="none" stroke="#14283f" stroke-width="4"/>
+<polyline points="546,68 546,161" fill="none" stroke="#14283f" stroke-width="4"/>
+<rect x="271" y="47" width="250" height="61" rx="4" fill="#ebf3ff" stroke="#174f90" stroke-width="1.2"/>
+<text x="396.0" y="71" font-size="15" fill="#174f90" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">local.status.v1</text>
+<text x="396.0" y="93" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Task counts and decisions</text>
+<polyline points="248,77 270,77" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(270 77) rotate(0)" fill="#48637d"/>
+<polyline points="521,77 544,77" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(544 77) rotate(0)" fill="#48637d"/>
+<rect x="271" y="121" width="250" height="61" rx="4" fill="#ebf3ff" stroke="#174f90" stroke-width="1.2"/>
+<text x="396.0" y="145" font-size="15" fill="#174f90" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">local.dependencies.v1</text>
+<text x="396.0" y="167" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Blockers and ready work</text>
+<polyline points="248,151 270,151" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(270 151) rotate(0)" fill="#48637d"/>
+<polyline points="521,151 544,151" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(544 151) rotate(0)" fill="#48637d"/>
+<polyline points="548,114 570,114" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(570 114) rotate(0)" fill="#48637d"/>
+<rect x="571" y="84" width="249" height="61" rx="4" fill="#ffffff" stroke="#174f90" stroke-width="1.2"/>
+<text x="695" y="109" font-size="17" fill="#174f90" font-weight="700" text-anchor="middle">Handoff report</text>
+<text x="695" y="131" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Child facts and source IDs</text>
+<rect x="18" y="237" width="193" height="61" rx="4" fill="#e9f7f4" stroke="#00695e" stroke-width="1.2"/>
+<text x="114.5" y="261" font-size="15" fill="#00695e" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">local.delivery.v1</text>
+<text x="114.5" y="283" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Queued parent</text>
+<polyline points="211,267 244,267" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(244 267) rotate(0)" fill="#48637d"/>
+<polyline points="246,221 246,314" fill="none" stroke="#14283f" stroke-width="4"/>
+<polyline points="546,221 546,314" fill="none" stroke="#14283f" stroke-width="4"/>
+<rect x="271" y="200" width="250" height="61" rx="4" fill="#e9f7f4" stroke="#00695e" stroke-width="1.2"/>
+<text x="396.0" y="224" font-size="15" fill="#00695e" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">local.plan.v1</text>
+<text x="396.0" y="246" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Explicit steps, up to five</text>
+<polyline points="248,230 270,230" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(270 230) rotate(0)" fill="#48637d"/>
+<polyline points="521,230 544,230" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(544 230) rotate(0)" fill="#48637d"/>
+<rect x="271" y="274" width="250" height="61" rx="4" fill="#e9f7f4" stroke="#00695e" stroke-width="1.2"/>
+<text x="396.0" y="298" font-size="15" fill="#00695e" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">local.research.v1</text>
+<text x="396.0" y="320" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Source excerpts or abstention</text>
+<polyline points="248,304 270,304" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(270 304) rotate(0)" fill="#48637d"/>
+<polyline points="521,304 544,304" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(544 304) rotate(0)" fill="#48637d"/>
+<polyline points="548,267 570,267" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(570 267) rotate(0)" fill="#48637d"/>
+<rect x="571" y="237" width="249" height="61" rx="4" fill="#ffffff" stroke="#00695e" stroke-width="1.2"/>
+<text x="695" y="262" font-size="17" fill="#00695e" font-weight="700" text-anchor="middle">Delivery report</text>
+<text x="695" y="284" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Plus a proposal if steps remain</text>
+<text x="114" y="29" font-size="16" fill="#14283f" font-weight="700" text-anchor="middle">Coordinator</text>
+<text x="396" y="29" font-size="16" fill="#14283f" font-weight="700" text-anchor="middle">Child runs</text>
+<text x="695" y="29" font-size="16" fill="#14283f" font-weight="700" text-anchor="middle">Saved parent outcome</text>
+<text x="419" y="366" font-size="16" fill="#40566e" font-weight="400" text-anchor="middle">Each join requires two completed children with the parent’s context fingerprint.</text>
+<style>@media (prefers-color-scheme: dark) {
+[fill="#14283f"] { fill: #e6edf3 }
+[stroke="#14283f"] { stroke: #e6edf3 }
+[fill="#40566e"] { fill: #b4c4d5 }
+[fill="#174f90"] { fill: #8ac1ff }
+[stroke="#174f90"] { stroke: #8ac1ff }
+[fill="#00695e"] { fill: #6fdfc5 }
+[stroke="#00695e"] { stroke: #6fdfc5 }
+[fill="#48637d"] { fill: #90a9c2 }
+[stroke="#48637d"] { stroke: #90a9c2 }
+[fill="#ebf3ff"] { fill: #112d4a }
+[fill="#e9f7f4"] { fill: #10332f }
+[fill="#ffffff"] { fill: #101822 }
+[stroke="#d4dee8"] { stroke: #394858 }
+}</style>
+</svg>

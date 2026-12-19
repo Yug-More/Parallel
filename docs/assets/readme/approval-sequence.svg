@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="838" height="1034" viewBox="0 0 838 1034" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Delivery with task approval, publication off</title><desc id="desc">The API commits parent and children together. The worker saves child outcomes and a pending proposal. The owner approves the digest. A later locked transaction creates tasks, dependencies and a receipt.</desc>
+<rect x="0.5" y="0.5" width="837" height="1033" rx="6" fill="#ffffff" stroke="#d4dee8" stroke-width="1.2"/>
+<rect x="13" y="18" width="164" height="60" rx="4" fill="#ebf3ff" stroke="#48637d" stroke-width="1.2"/>
+<text x="95" y="42" font-size="17" fill="#14283f" font-weight="700" text-anchor="middle">Owner</text>
+<text x="95" y="64" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">React client</text>
+<polyline points="95,78 95,583" fill="none" stroke="#48637d" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polyline points="95,615 95,1010" fill="none" stroke="#48637d" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="224" y="18" width="164" height="60" rx="4" fill="#ebf3ff" stroke="#48637d" stroke-width="1.2"/>
+<text x="306" y="42" font-size="17" fill="#14283f" font-weight="700" text-anchor="middle">FastAPI</text>
+<text x="306" y="64" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Run and action API</text>
+<polyline points="306,78 306,458" fill="none" stroke="#48637d" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polyline points="306,490 306,583" fill="none" stroke="#48637d" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polyline points="306,615 306,1010" fill="none" stroke="#48637d" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="449" y="18" width="164" height="60" rx="4" fill="#e9f7f4" stroke="#48637d" stroke-width="1.2"/>
+<text x="531" y="42" font-size="17" fill="#14283f" font-weight="700" text-anchor="middle">SQL database</text>
+<text x="531" y="64" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Shared state</text>
+<polyline points="531,78 531,245" fill="none" stroke="#48637d" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polyline points="531,273 531,346" fill="none" stroke="#48637d" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polyline points="531,378 531,458" fill="none" stroke="#48637d" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polyline points="531,490 531,765" fill="none" stroke="#48637d" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polyline points="531,797 531,803" fill="none" stroke="#48637d" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polyline points="531,835 531,849" fill="none" stroke="#48637d" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polyline points="531,878 531,1010" fill="none" stroke="#48637d" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="661" y="18" width="164" height="60" rx="4" fill="#e9f7f4" stroke="#48637d" stroke-width="1.2"/>
+<text x="743" y="42" font-size="17" fill="#14283f" font-weight="700" text-anchor="middle">Worker</text>
+<text x="743" y="64" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Python process</text>
+<polyline points="743,78 743,346" fill="none" stroke="#48637d" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polyline points="743,378 743,458" fill="none" stroke="#48637d" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polyline points="743,490 743,765" fill="none" stroke="#48637d" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polyline points="743,797 743,803" fill="none" stroke="#48637d" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polyline points="743,835 743,1010" fill="none" stroke="#48637d" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="200.5" y="107" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">POST runs · session</text>
+<polyline points="95,116 306,116" fill="none" stroke="#174f90" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(306 116) rotate(0)" fill="#174f90"/>
+<text x="418.5" y="146" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Session → lock → member</text>
+<polyline points="306,155 531,155" fill="none" stroke="#174f90" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(531 155) rotate(0)" fill="#174f90"/>
+<text x="418.5" y="185" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Commit parent + 2 children</text>
+<polyline points="306,194 531,194" fill="none" stroke="#174f90" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(531 194) rotate(0)" fill="#174f90"/>
+<text x="200.5" y="216" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">201 · queued</text>
+<polyline points="306,225 95,225" fill="none" stroke="#00695e" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(95 225) rotate(180)" fill="#00695e"/>
+<rect x="355" y="245" width="451" height="197" rx="0" fill="none" stroke="#48637d" stroke-width="1.2"/>
+<rect x="355" y="245" width="63" height="27" rx="0" fill="#f4f7fb" stroke="#48637d" stroke-width="1.2"/>
+<text x="386" y="264" font-size="15" fill="#14283f" font-weight="700" text-anchor="middle">loop</text>
+<text x="431" y="264" font-size="15" fill="#14283f" font-weight="400" text-anchor="start">[each child, then eligible parent]</text>
+<text x="637.0" y="295" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Lock, snapshot, lease</text>
+<polyline points="743,304 531,304" fill="none" stroke="#174f90" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(531 304) rotate(180)" fill="#174f90"/>
+<text x="637.0" y="327" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Claim committed</text>
+<polyline points="531,336 743,336" fill="none" stroke="#00695e" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(743 336) rotate(0)" fill="#00695e"/>
+<rect x="480.0" y="346" width="302" height="32" rx="2" fill="#f4f7fb" stroke="#bccbda" stroke-width="1.2"/>
+<text x="631" y="367" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Compute outside the transaction</text>
+<text x="637.0" y="401" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Recheck under lock</text>
+<polyline points="743,410 531,410" fill="none" stroke="#174f90" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(531 410) rotate(180)" fill="#174f90"/>
+<text x="638" y="431" font-size="15" fill="#174f90" font-weight="700" text-anchor="middle">Commit outcome</text>
+<rect x="67.0" y="458" width="702" height="32" rx="2" fill="#f4f7fb" stroke="#bccbda" stroke-width="1.2"/>
+<text x="418" y="479" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Parent commit includes the pending plan, context fingerprint, hash and expiry.</text>
+<text x="200.5" y="523" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Poll proposals</text>
+<polyline points="95,532 306,532" fill="none" stroke="#174f90" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(306 532) rotate(0)" fill="#174f90"/>
+<text x="418.5" y="523" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Check member, read plan</text>
+<polyline points="306,532 531,532" fill="none" stroke="#174f90" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(531 532) rotate(0)" fill="#174f90"/>
+<text x="200.5" y="562" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Plan + payload hash</text>
+<polyline points="306,571 95,571" fill="none" stroke="#00695e" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(95 571) rotate(180)" fill="#00695e"/>
+<rect x="25.0" y="583" width="322" height="32" rx="2" fill="#f4f7fb" stroke="#bccbda" stroke-width="1.2"/>
+<text x="186" y="604" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Owner reviews tasks and prerequisites</text>
+<text x="200.5" y="644" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">POST approve · hash</text>
+<polyline points="95,653 306,653" fill="none" stroke="#174f90" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(306 653) rotate(0)" fill="#174f90"/>
+<text x="418.5" y="644" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Lock, check owner + hash</text>
+<polyline points="306,653 531,653" fill="none" stroke="#174f90" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(531 653) rotate(0)" fill="#174f90"/>
+<text x="418.5" y="677" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Approved · committed</text>
+<polyline points="531,686 306,686" fill="none" stroke="#00695e" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(306 686) rotate(180)" fill="#00695e"/>
+<text x="200.5" y="707" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Approved · no tasks yet</text>
+<polyline points="306,716 95,716" fill="none" stroke="#00695e" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(95 716) rotate(180)" fill="#00695e"/>
+<text x="637.0" y="743" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Select, lock, refresh</text>
+<polyline points="743,752 531,752" fill="none" stroke="#174f90" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(531 752) rotate(180)" fill="#174f90"/>
+<rect x="359.0" y="765" width="452" height="32" rx="2" fill="#f4f7fb" stroke="#bccbda" stroke-width="1.2"/>
+<text x="585" y="786" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Check expiry, owner, requester and run state</text>
+<rect x="359.0" y="803" width="452" height="32" rx="2" fill="#f4f7fb" stroke="#bccbda" stroke-width="1.2"/>
+<text x="585" y="824" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Recompute context, plan and hash under lock</text>
+<rect x="322" y="849" width="483" height="81" rx="0" fill="none" stroke="#48637d" stroke-width="1.2"/>
+<rect x="322" y="849" width="83" height="27" rx="0" fill="#f4f7fb" stroke="#48637d" stroke-width="1.2"/>
+<text x="364" y="868" font-size="15" fill="#14283f" font-weight="700" text-anchor="middle">critical</text>
+<text x="419" y="868" font-size="15" fill="#14283f" font-weight="400" text-anchor="start">[all guards pass]</text>
+<text x="637.0" y="892" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Insert tasks and edges</text>
+<polyline points="743,901 531,901" fill="none" stroke="#174f90" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(531 901) rotate(180)" fill="#174f90"/>
+<text x="637" y="922" font-size="15" fill="#174f90" font-weight="700" text-anchor="middle">Commit with receipt</text>
+<text x="200.5" y="958" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Refresh workspace</text>
+<polyline points="95,967 306,967" fill="none" stroke="#174f90" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(306 967) rotate(0)" fill="#174f90"/>
+<text x="418.5" y="958" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Check member, read results</text>
+<polyline points="306,967 531,967" fill="none" stroke="#174f90" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(531 967) rotate(0)" fill="#174f90"/>
+<text x="200.5" y="993" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Receipt + To do tasks</text>
+<polyline points="306,1002 95,1002" fill="none" stroke="#00695e" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(95 1002) rotate(180)" fill="#00695e"/>
+<style>@media (prefers-color-scheme: dark) {
+[fill="#14283f"] { fill: #e6edf3 }
+[fill="#40566e"] { fill: #b4c4d5 }
+[fill="#174f90"] { fill: #8ac1ff }
+[stroke="#174f90"] { stroke: #8ac1ff }
+[fill="#00695e"] { fill: #6fdfc5 }
+[stroke="#00695e"] { stroke: #6fdfc5 }
+[stroke="#48637d"] { stroke: #90a9c2 }
+[stroke="#bccbda"] { stroke: #51667d }
+[fill="#f4f7fb"] { fill: #192332 }
+[fill="#ebf3ff"] { fill: #112d4a }
+[fill="#e9f7f4"] { fill: #10332f }
+[fill="#ffffff"] { fill: #101822 }
+[stroke="#d4dee8"] { stroke: #394858 }
+}</style>
+</svg>

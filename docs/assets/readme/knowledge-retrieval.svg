@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="838" height="691" viewBox="0 0 838 691" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Evidence flow for a workspace question</title><desc id="desc">Native records, current document passages and authorized imports feed SQL lexical retrieval. Every answer read rechecks the original source fingerprints.</desc>
+<rect x="0.5" y="0.5" width="837" height="690" rx="6" fill="#ffffff" stroke="#d4dee8" stroke-width="1.2"/>
+<rect x="18" y="20" width="248" height="62" rx="4" fill="#f4f7fb" stroke="#48637d" stroke-width="1.2"/>
+<text x="142" y="45" font-size="17" fill="#14283f" font-weight="700" text-anchor="middle">Native records</text>
+<text x="142" y="67" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Tasks, decisions, messages</text>
+<polyline points="142,82 142,113" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(142 113) rotate(90)" fill="#48637d"/>
+<rect x="295" y="20" width="248" height="62" rx="4" fill="#f4f7fb" stroke="#48637d" stroke-width="1.2"/>
+<text x="419" y="45" font-size="17" fill="#14283f" font-weight="700" text-anchor="middle">Document revisions</text>
+<text x="419" y="67" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Worker → text passages</text>
+<polyline points="419,82 419,113" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(419 113) rotate(90)" fill="#48637d"/>
+<rect x="572" y="20" width="248" height="62" rx="4" fill="#f4f7fb" stroke="#48637d" stroke-width="1.2"/>
+<text x="696" y="45" font-size="17" fill="#14283f" font-weight="700" text-anchor="middle">Optional GitHub import</text>
+<text x="696" y="67" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Read-only → stored records</text>
+<polyline points="696,82 696,113" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(696 113) rotate(90)" fill="#48637d"/>
+<polyline points="18,114 820,114" fill="none" stroke="#48637d" stroke-width="2"/>
+<polyline points="18,159 820,159" fill="none" stroke="#48637d" stroke-width="2"/>
+<text x="419" y="142" font-size="16" fill="#14283f" font-weight="700" text-anchor="middle">Workspace SQL   /   source IDs, revisions, availability and knowledge epoch</text>
+<polyline points="605,159 605,205" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(605 205) rotate(90)" fill="#48637d"/>
+<text x="622" y="188" font-size="15" fill="#40566e" font-weight="400" text-anchor="start">Eligible records</text>
+<rect x="18" y="206" width="301" height="97" rx="12" fill="#ebf3ff" stroke="#174f90" stroke-width="1.2"/>
+<text x="168" y="232" font-size="17" fill="#174f90" font-weight="700" text-anchor="middle">Question + session</text>
+<text x="168" y="258" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Lock workspace, check member</text>
+<text x="168" y="281" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Authorize the question</text>
+<polyline points="319,255 418,255" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(418 255) rotate(0)" fill="#48637d"/>
+<text x="368" y="244" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Terms</text>
+<rect x="419" y="206" width="401" height="97" rx="12" fill="#ebf3ff" stroke="#174f90" stroke-width="1.2"/>
+<text x="620" y="232" font-size="17" fill="#174f90" font-weight="700" text-anchor="middle">Default lexical retrieval</text>
+<text x="620" y="258" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Filter in SQL, score title and body matches</text>
+<text x="620" y="281" font-size="15" fill="#14283f" font-weight="400" text-anchor="middle">Merge explicit intents and deduplicate</text>
+<polyline points="619,303 619,355" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(619 355) rotate(90)" fill="#48637d"/>
+<text x="638" y="335" font-size="15" fill="#40566e" font-weight="400" text-anchor="start">Up to 8 references</text>
+<rect x="419" y="356" width="401" height="85" rx="12" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<text x="619" y="385" font-size="17" fill="#174f90" font-weight="700" text-anchor="middle">Resolve kind + ID in this workspace</text>
+<text x="619" y="407" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Store references and fingerprints</text>
+<text x="619" y="428" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Commit references before generation</text>
+<polyline points="419,399 320,399" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(320 399) rotate(180)" fill="#48637d"/>
+<text x="369" y="388" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Excerpts</text>
+<rect x="18" y="345" width="301" height="110" rx="12" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<text x="168" y="372" font-size="17" fill="#14283f" font-weight="700" text-anchor="middle">Quote sources or abstain</text>
+<rect x="31" y="386" width="275" height="56" rx="4" fill="#e9f7f4" stroke="#00695e" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="168" y="408" font-size="15" fill="#00695e" font-weight="700" text-anchor="middle">Optional cited model answer</text>
+<text x="168" y="428" font-size="15" fill="#00695e" font-weight="400" text-anchor="middle">Check allowed citation IDs</text>
+<polyline points="168,455 168,501" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(168 501) rotate(90)" fill="#48637d"/>
+<text x="180" y="484" font-size="15" fill="#40566e" font-weight="400" text-anchor="start">Claims</text>
+<rect x="18" y="502" width="301" height="89" rx="12" fill="#ebf3ff" stroke="#174f90" stroke-width="1.2"/>
+<text x="168" y="531" font-size="17" fill="#174f90" font-weight="700" text-anchor="middle">Revalidate before saving</text>
+<text x="168" y="553" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Lock and recheck membership</text>
+<text x="168" y="575" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Resolve and compare fingerprints</text>
+<polyline points="319,546 418,546" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(418 546) rotate(0)" fill="#48637d"/>
+<text x="368" y="536" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Result</text>
+<rect x="419" y="502" width="401" height="89" rx="12" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<text x="619" y="531" font-size="17" fill="#174f90" font-weight="700" text-anchor="middle">Recheck evidence on every read</text>
+<text x="619" y="553" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Hide stale claims and evidence</text>
+<text x="619" y="575" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Return current citations or unavailable state</text>
+<polyline points="619,591 619,621" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(619 621) rotate(90)" fill="#48637d"/>
+<rect x="419" y="622" width="401" height="49" rx="4" fill="#e9f7f4" stroke="#00695e" stroke-width="1.2"/>
+<text x="619" y="653" font-size="16" fill="#00695e" font-weight="700" text-anchor="middle">Workspace answer and source inspection</text>
+<text x="25" y="640" font-size="15" fill="#40566e" font-weight="400" text-anchor="start">Default path shown. Trained retrieval</text>
+<text x="25" y="660" font-size="15" fill="#40566e" font-weight="400" text-anchor="start">requires separate configuration.</text>
+<style>@media (prefers-color-scheme: dark) {
+[fill="#14283f"] { fill: #e6edf3 }
+[fill="#40566e"] { fill: #b4c4d5 }
+[fill="#174f90"] { fill: #8ac1ff }
+[stroke="#174f90"] { stroke: #8ac1ff }
+[fill="#00695e"] { fill: #6fdfc5 }
+[stroke="#00695e"] { stroke: #6fdfc5 }
+[fill="#48637d"] { fill: #90a9c2 }
+[stroke="#48637d"] { stroke: #90a9c2 }
+[fill="#f4f7fb"] { fill: #192332 }
+[fill="#ebf3ff"] { fill: #112d4a }
+[fill="#e9f7f4"] { fill: #10332f }
+[fill="#ffffff"] { fill: #101822 }
+[stroke="#d4dee8"] { stroke: #394858 }
+}</style>
+</svg>

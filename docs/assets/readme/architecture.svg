@@ -1,50 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="530" viewBox="0 0 960 530" role="img" aria-labelledby="title desc">
-  <title id="title">Parallel system architecture</title>
-  <desc id="desc">The React client calls the authorized FastAPI modular monolith. Collaboration, knowledge and run controls share SQLAlchemy persistence with a separate leased worker. Optional read-only GitHub and bounded model adapters require opt-in.</desc>
-  <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526578"/></marker>
-    <style>
-      text{font-family:system-ui,-apple-system,Segoe UI,sans-serif;fill:#192630}
-      .small{font-size:13px;fill:#46596a}
-      .label{font-size:17px;font-weight:650}
-      .eyebrow{font-size:11px;letter-spacing:1.8px;font-weight:700;fill:#536574}
-      .box{fill:#fff;stroke:#c5d0d9;stroke-width:1.4}
-      .line{fill:none;stroke:#526578;stroke-width:1.8;marker-end:url(#arrow)}
-    </style>
-  </defs>
-  <rect x="1" y="1" width="958" height="528" rx="16" fill="#f2f5f7" stroke="#c5d0d9"/>
-  <rect x="26" y="22" width="5" height="22" rx="2" fill="#ef343c"/>
-  <text x="43" y="39" class="eyebrow">PARALLEL / SYSTEM MAP</text>
-  <rect x="318" y="57" width="324" height="57" rx="9" class="box"/>
-  <text x="480" y="81" text-anchor="middle" class="label">React workspace</text>
-  <text x="480" y="101" text-anchor="middle" class="small">Vite · browser session</text>
-  <path d="M480 114V140" class="line"/>
-  <rect x="34" y="142" width="892" height="180" rx="12" fill="#e5edf0" stroke="#91a8b5" stroke-width="1.5"/>
-  <text x="54" y="164" class="eyebrow">FASTAPI / MODULAR MONOLITH</text>
-  <rect x="54" y="175" width="852" height="38" rx="6" fill="#d2e4e6" stroke="#82a6ad"/>
-  <text x="480" y="199" text-anchor="middle" class="label">Live session · origin checks · workspace authorization</text>
-  <rect x="54" y="229" width="268" height="75" rx="7" class="box"/>
-  <text x="70" y="254" class="label">Collaboration</text>
-  <text x="70" y="278" class="small">Tasks · conversations · members</text>
-  <rect x="346" y="229" width="268" height="75" rx="7" class="box"/>
-  <text x="362" y="254" class="label">Project knowledge</text>
-  <text x="362" y="278" class="small">Sources · decisions · retrieval</text>
-  <rect x="638" y="229" width="268" height="75" rx="7" class="box"/>
-  <text x="654" y="254" class="label">Run controls</text>
-  <text x="654" y="278" class="small">Plans · approvals · receipts</text>
-  <path d="M480 322V351" class="line"/>
-  <rect x="286" y="354" width="388" height="75" rx="9" fill="#fff" stroke="#7895a5" stroke-width="1.6"/>
-  <text x="480" y="380" text-anchor="middle" class="label">SQLAlchemy persistence</text>
-  <text x="480" y="403" text-anchor="middle" class="small">SQLite / PostgreSQL · Alembic migrations</text>
-  <rect x="34" y="354" width="222" height="75" rx="9" class="box"/>
-  <text x="49" y="380" class="label">Separate worker</text>
-  <text x="49" y="403" class="small">Leases · revalidation</text>
-  <path d="M256 383H284" class="line"/>
-  <path d="M286 409H258" class="line"/>
-  <rect x="704" y="354" width="222" height="75" rx="9" class="box"/>
-  <text x="719" y="380" class="label">Native effects</text>
-  <text x="719" y="403" class="small">Approved tasks + receipt</text>
-  <path d="M674 391H702" class="line"/>
-  <rect x="34" y="460" width="892" height="45" rx="8" fill="#f8fafb" stroke="#a6b5c0" stroke-dasharray="5 4"/>
-  <text x="480" y="487" text-anchor="middle" class="small">Optional API / worker adapters · read-only GitHub knowledge · bounded model / embedding requests</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="838" height="564" viewBox="0 0 838 564" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Parallel runtime containers</title><desc id="desc">The React client calls FastAPI. The API and a separate polling Python worker use the same SQL database. Optional integrations have dashed borders.</desc>
+<rect x="0.5" y="0.5" width="837" height="563" rx="6" fill="#ffffff" stroke="#d4dee8" stroke-width="1.2"/>
+<rect x="21" y="18" width="380" height="72" rx="4" fill="#ebf3ff" stroke="#174f90" stroke-width="1.2"/>
+<text x="211" y="47" font-size="17" fill="#174f90" font-weight="700" text-anchor="middle">React client  /  Vite</text>
+<text x="211" y="69" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Workspace, evidence, runs and approvals</text>
+<polyline points="48,90 48,134" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(48 134) rotate(90)" fill="#48637d"/>
+<text x="65" y="117" font-size="15" fill="#40566e" font-weight="400" text-anchor="start">HTTP + JSON  ·  session cookie</text>
+<rect x="21" y="135" width="380" height="193" rx="4" fill="#f4f7fb" stroke="#48637d" stroke-width="1.2"/>
+<text x="37" y="164" font-size="18" fill="#174f90" font-weight="700" text-anchor="start">FastAPI  /  modular monolith</text>
+<polyline points="21,178 401,178" fill="none" stroke="#bccbda" stroke-width="1"/>
+<text x="37" y="204" font-size="15" fill="#14283f" font-weight="400" text-anchor="start">Validate input and live sessions</text>
+<text x="37" y="228" font-size="15" fill="#14283f" font-weight="400" text-anchor="start">Lock writes and check membership</text>
+<text x="37" y="252" font-size="15" fill="#14283f" font-weight="400" text-anchor="start">Tasks, decisions, search, runs, approvals</text>
+<rect x="33" y="267" width="356" height="46" rx="3" fill="#ffffff" stroke="#174f90" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="211" y="296" font-size="15" fill="#174f90" font-weight="400" text-anchor="middle">Optional  ·  cited answers, embeddings</text>
+<rect x="437" y="135" width="380" height="193" rx="4" fill="#f4f7fb" stroke="#48637d" stroke-width="1.2"/>
+<text x="453" y="164" font-size="18" fill="#00695e" font-weight="700" text-anchor="start">Python worker  /  worker.py</text>
+<polyline points="437,178 817,178" fill="none" stroke="#bccbda" stroke-width="1"/>
+<text x="453" y="204" font-size="15" fill="#14283f" font-weight="400" text-anchor="start">Lease runs and ingest documents</text>
+<text x="453" y="228" font-size="15" fill="#14283f" font-weight="400" text-anchor="start">Check child results, context and authority</text>
+<text x="453" y="252" font-size="15" fill="#14283f" font-weight="400" text-anchor="start">Apply plans or publish reports</text>
+<rect x="449" y="267" width="356" height="46" rx="3" fill="#ffffff" stroke="#00695e" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="627" y="296" font-size="15" fill="#00695e" font-weight="400" text-anchor="middle">Optional  ·  GitHub reads, index jobs</text>
+<rect x="437" y="18" width="380" height="72" rx="4" fill="#e9f7f4" stroke="#00695e" stroke-width="1.2"/>
+<text x="627" y="47" font-size="17" fill="#00695e" font-weight="700" text-anchor="middle">PDF parser  /  subprocess</text>
+<text x="627" y="69" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Bounded extraction for PDF uploads</text>
+<polyline points="464,135 464,91" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(464 91) rotate(-90)" fill="#48637d"/>
+<text x="481" y="117" font-size="15" fill="#40566e" font-weight="400" text-anchor="start">PDF bytes in  ·  page text out</text>
+<polyline points="48,328 48,389" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(48 389) rotate(90)" fill="#48637d"/>
+<text x="65" y="365" font-size="15" fill="#40566e" font-weight="400" text-anchor="start">SQLAlchemy  ·  read and write</text>
+<polyline points="464,328 464,389" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(464 389) rotate(90)" fill="#48637d"/>
+<text x="481" y="365" font-size="15" fill="#40566e" font-weight="400" text-anchor="start">SQLAlchemy  ·  poll, claim and commit</text>
+<rect x="21" y="390" width="796" height="112" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="21" y="390" width="796" height="40" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="419" y="416" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">Shared relational database    /    SQLite or PostgreSQL    /    Alembic migrations</text>
+<text x="153" y="456" font-size="16" fill="#14283f" font-weight="700" text-anchor="middle">Workspace</text>
+<text x="153" y="481" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Members, tasks, decisions</text>
+<text x="419" y="456" font-size="16" fill="#14283f" font-weight="700" text-anchor="middle">Knowledge</text>
+<text x="419" y="481" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Revisions, passages, imports</text>
+<polyline points="286,430 286,502" fill="none" stroke="#bccbda" stroke-width="1"/>
+<text x="685" y="456" font-size="16" fill="#14283f" font-weight="700" text-anchor="middle">Execution</text>
+<text x="685" y="481" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Runs, proposals, receipts</text>
+<polyline points="552,430 552,502" fill="none" stroke="#bccbda" stroke-width="1"/>
+<polyline points="53,534 94,534" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(94 534) rotate(0)" fill="#48637d"/>
+<text x="106" y="539" font-size="15" fill="#40566e" font-weight="400" text-anchor="start">Caller → dependency</text>
+<rect x="330" y="526" width="32" height="16" rx="2" fill="#ffffff" stroke="#48637d" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="376" y="539" font-size="15" fill="#40566e" font-weight="400" text-anchor="start">Opt-in adapter</text>
+<rect x="592" y="526" width="32" height="16" rx="2" fill="#f4f7fb" stroke="#48637d" stroke-width="1.2"/>
+<text x="638" y="539" font-size="15" fill="#40566e" font-weight="400" text-anchor="start">Runtime boundary</text>
+<style>@media (prefers-color-scheme: dark) {
+[fill="#14283f"] { fill: #e6edf3 }
+[stroke="#14283f"] { stroke: #e6edf3 }
+[fill="#40566e"] { fill: #b4c4d5 }
+[fill="#174f90"] { fill: #8ac1ff }
+[stroke="#174f90"] { stroke: #8ac1ff }
+[fill="#00695e"] { fill: #6fdfc5 }
+[stroke="#00695e"] { stroke: #6fdfc5 }
+[fill="#48637d"] { fill: #90a9c2 }
+[stroke="#48637d"] { stroke: #90a9c2 }
+[stroke="#bccbda"] { stroke: #51667d }
+[fill="#f4f7fb"] { fill: #192332 }
+[fill="#ebf3ff"] { fill: #112d4a }
+[fill="#e9f7f4"] { fill: #10332f }
+[fill="#ffffff"] { fill: #101822 }
+[stroke="#d4dee8"] { stroke: #394858 }
+}</style>
 </svg>

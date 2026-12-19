@@ -2,32 +2,28 @@
 
 Parallel is a modular monolith with a separate local worker process sharing the same database. React/Vite renders the workspace; FastAPI exposes authenticated domain APIs. SQLAlchemy handles persistence and Alembic owns schema evolution. SQLite is the local default; PostgreSQL 16 is the shared-database CI target.
 
-```mermaid
-flowchart TB
-    UI[React workspace] --> HTTP[FastAPI session and origin checks]
-    HTTP --> Domains[Membership, messages and tasks]
-    HTTP --> Decisions[Decision provenance]
-    HTTP --> Retrieval[Lexical retrieval and continuity]
-    HTTP --> Runs[Run and approval APIs]
-    Domains --> DB[(SQLAlchemy: SQLite or PostgreSQL)]
-    Decisions --> DB
-    Retrieval --> DB
-    Runs --> DB
-    Worker[Local leased worker] <--> DB
-    Alembic[Alembic migrations] --> DB
-    HTTP -. optional conversation replies .-> Provider[AI provider adapter]
-```
+<p>
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/readme/architecture-mobile.svg">
+  <img src="assets/readme/architecture.svg" alt="The client calls the API. FastAPI and a separate polling worker share one migrated database. The worker launches a bounded subprocess for PDF extraction.">
+</picture>
+</p>
 
 ## Modules and boundaries
 
-- `main.py` composes routers, settings, session factory, origin checks, no-store responses and startup schema verification. Importing models never opens a database.
-- `security.py` handles HttpOnly JWT cookies backed by live revocable session records, password hashing, input validation, UTC serialization and membership checks.
-- `collaboration.py` is the workspace mutation serialization boundary. An UPDATE acquires the PostgreSQL row/SQLite writer lock before checking membership, preventing removal races from authorizing later writes.
-- `api/workspaces.py`, `invitations.py`, `messages.py`, and `tasks.py` retain Phase 1B collaboration. Task versions reject lost updates; dependencies are a small SQL graph.
-- `api/decisions.py` and `provenance.py` preserve revisioned human decisions and resolve actual same-workspace evidence.
-- `retrieval.py` builds bounded SQL union queries over current sources. `api/intelligence.py` authorizes retrieval and builds visit-relative briefings.
-- `api/agents.py` exposes human control; `orchestration.py` owns contract execution, context capture, leases, composition, recovery and exact publication. `worker.py` is its process entry point.
-- `providers.py` provides optional conversation replies and separately enabled structured grounded answers. Local deterministic agent contracts never call it. Historical voice/SMS/tool modules remain non-executable under `legacy/`.
+This container view groups code by process. Inside a process, the rows describe responsibilities. The API never has to find a particular worker or hold a request open until a plan completes. Both processes must point at the same migrated database. A stalled worker leaves work queued.
+
+| Entry point | Input, authority and result |
+| --- | --- |
+| [App](../parallel-frontend/src/App.jsx) and [Dashboard](../parallel-frontend/src/pages/Dashboard.jsx) | The browser restores the session through `/me`. [Workspace panels](../parallel-frontend/src/components) poll scoped HTTP resources and send user decisions. The server checks each request. |
+| [FastAPI composition](../backend/main.py) and [session checks](../backend/security.py) | `create_app` wires validation and [routers](../backend/api). `current_user` checks the cookie against a live session. `require_member` evaluates workspace access using the account ID. |
+| [Collaboration](../backend/collaboration.py), [tasks](../backend/api/tasks.py) and [decisions](../backend/api/decisions.py) | `lock_workspace` updates the workspace revision to serialize mutations before checking the actor. `validate_dependencies` checks the graph. `revise` records the new decision version and source snapshots. |
+| [Runs](../backend/api/agents.py) and [task approvals](../backend/api/actions.py) | `start` admits a member’s request. `create_run` writes the run, events and any children. `decide` records the owner’s response against the exact task payload. |
+| [Worker](../backend/worker.py) and [orchestration](../backend/orchestration.py) | `main` rotates through queues. `run_once` claims a lease and saves a checked outcome or failure. `execute_approval` handles report publication. [`execute_once`](../backend/actions.py) separately revalidates a plan and commits tasks and a receipt. |
+| [Storage](../backend/database.py), [models](../backend/models.py) and [migrations](../backend/migrations/versions) | Each process owns SQLAlchemy sessions. An operator runs [`upgrade_database`](../backend/migrate.py) before startup. [Composite keys](DATA_MODEL.md#relationship-map) keep parent, task and revision references inside a workspace. |
+| [Document API](../backend/api/documents.py) and [ingestion](../backend/documents.py) | `upload` queues a member’s revision. `ingest_once` writes passages for the leased revision. [`extract_pdf`](../backend/pdf_extract.py) passes bytes through stdin to [an isolated parser](../backend/pdf_parser.py) and reads bounded page data. |
+| Optional [repository sync](../backend/repositories.py) and [private authorization](../backend/github_app.py) | `sync_once` imports authorized read-only snapshots. Private reads additionally require a configured App, selected repository and current owner grant. `expire_workspace` invalidates expired access. |
+| Optional [index and ranking](../backend/semantic.py) and [model answers](../backend/api/answers.py) | `index_once` stores versioned vectors. `hybrid` combines eligible results. Trained providers require configuration. An explicit model request uses bounded evidence and a citation allowlist. Neither path can approve a task. |
 
 ## Workspace authorization
 
@@ -60,7 +56,7 @@ Read operations check membership before querying workspace resources. An already
 
 Decision edits, supersession, invitation transitions, task updates and approvals acquire the same workspace lock and commit activity with the mutation. All resource IDs are scoped in queries; composite foreign keys back relationships where possible. Polymorphic source targets are resolved by application code under the lock.
 
-Workers take short claim/finalization transactions, compute outside the lock, and reject changed fingerprints or leases. Report publication, message insertion, approval receipt and run completion share one transaction. Coordinator delegation has exactly two computational children; there is no distributed queue or arbitrary agent fan-out.
+For local runs, workers claim and finalize in separate transactions. They compute outside the lock and reject changed fingerprints or leases. For an approved task plan, the [executor](../backend/actions.py) recomputes the plan while holding the workspace lock. Report publication, message insertion, approval receipt and run completion share one transaction. Coordinator delegation has exactly two computational children; there is no distributed queue or arbitrary agent fan-out.
 
 Polling remains the transport: approximately two seconds for workspace data, 1.5 seconds for run/approval views. The URL retains workspace and section on refresh while authorization is checked independently. Form drafts are kept separate from polling data. Source dialogs fetch current evidence; decision history retains cited snapshots.
 
@@ -82,24 +78,24 @@ Knowledge epochs conservatively invalidate derived run contexts, outcomes, publi
 
 `actions.py` separately executes exact native task-plan proposals; the legacy publish_report approval constraint remains unchanged. The worker recomputes the plan, compares context/payload/hash, verifies current ownership and initiating membership, then commits the complete task graph and resource receipt atomically. Local plan completion means computation completed; the proposed work is still To do. Worker health/readiness/backup behavior and scheduling limits are documented in [Operations](OPERATIONS.md).
 
+## Evidence flow
+
+![A member question retrieves current workspace sources. The answer stores identifiers and fingerprints, then rechecks the evidence before saving and on later reads.](assets/readme/knowledge-retrieval.svg)
+
+[Open the data-flow diagram](assets/readme/knowledge-retrieval.svg) · [Ranking evaluation](RETRIEVAL_EVALUATION.md)
+
+1. **Select eligible records.** [Search](../backend/api/intelligence.py) checks membership. [`retrieve`](../backend/retrieval.py) scopes the SQL branches by workspace and visibility. The default path requires an active import, a ready current revision of an unarchived document, or an eligible native record. A request for history cannot restore revoked access.
+2. **Rank and select.** Coverage ranking takes up to 12 distinct query terms before stopword removal. A nonempty query with no remaining terms returns no hits. Candidates must match at least 60% of the remaining terms, rounded up. Each title match adds three points, each body match one, and a full title phrase match adds four. Ties sort by event time, kind and ID.
+3. **Prepare the answer.** [`planned_evidence`](../backend/answers.py) can put explicitly blocked tasks or the last day’s activity ahead of lexical matches for specific questions. It deduplicates by reference and keeps at most eight items. The [answer route](../backend/api/answers.py) resolves each kind and ID, stores a fingerprint and commits the processing record. It quotes excerpts by default and abstains without evidence.
+4. **Check again.** A configured model can interpret the excerpts on request. The API releases the transaction during generation, validates citation IDs and then rechecks membership and [source fingerprints](../backend/knowledge_sources.py). Changed evidence can fail the attempt. On reads, `answer_out` returns `evidence_unavailable` with empty claims and evidence if resolution fails. A valid reference cannot establish that an interpretation is true.
+
+The search endpoint also offers legacy and focused lexical modes. The optional character index is untrained. Trained retrieval has its own configuration and consent rules. The [40-case evaluation](final-evaluation/pilot.json) measures ranking at five results, separately from the eight-item answer path.
+
 ## Pilot knowledge and authorization boundaries
 
 New PDF passages use the same document/revision lifecycle plus nullable page numbers. The worker launches a resource-bounded parser subprocess; no new service is required. Optional retrieval-index jobs store provider/model/epoch and fingerprinted vectors in SQL, with explicit lexical fallback. The local character provider is character similarity rather than a trained model. Separately opt-in offline/OpenAI trained adapters bind artifacts/provider/model/epoch/fingerprints; their live quality remains unverified.
 
 GitHub App device flow binds an expiring encrypted user grant to the current workspace owner and a verified selected repository/installation. Fixed-host authentication POSTs are separate from GET-only repository reads. Revalidation/expiry advances the existing knowledge epoch. Private refresh rotation is persisted before further network reads. A five-minute worker sync schedule and ten-minute authorization freshness window are explicit limits, not a remote webhook guarantee.
-
-```mermaid
-flowchart LR
-    Upload[Authorized PDF bytes] --> Queue[Document revision lease]
-    Queue --> Parser[Isolated parser with resource bounds]
-    Parser --> Passage[Stable passages with page provenance]
-    Passage --> SQL[(Workspace SQL)]
-    SQL --> Lexical[Coverage or optional phrase ranking]
-    SQL --> Index[Opt-in versioned character index]
-    Index --> Hybrid[Authorized reciprocal-rank fusion]
-    Lexical --> Hybrid
-    Hybrid --> Evidence[Citations and separately optional model interpretation]
-```
 
 Agent issue triage remains inside the existing plan/research/delivery contracts; it proposes unfinished native tasks from stored open issue evidence. Separate issues acquire no inferred dependency. Exact approval/recomputation/receipt boundaries remain unchanged. Optional run reasoning reuses the cited-answer provider and cannot control the action executor. Shared HMAC request counters and rotating worker queues strengthen local operation without introducing distributed infrastructure.
 
@@ -121,7 +117,7 @@ flowchart LR
     Hybrid --> Check[Recheck membership and evidence]
     Check --> Answer[Cited answer or selected agent evidence]
     Hybrid --> Fallback[Fresh lexical fallback]
-    Answer --> Approval[Exact human approval and receipt]
+    Answer --> Inspect[Human source inspection]
 ```
 
 ```mermaid
