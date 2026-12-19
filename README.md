@@ -11,10 +11,9 @@ Teams share conversations, documents, tasks, dependencies and source-linked deci
 
 **6 local agent contracts** (2 coordinators)&nbsp;· **215&nbsp;backend&nbsp;tests**&nbsp;· **16&nbsp;Chromium&nbsp;journeys**
 
-[Product&nbsp;demo](#product-demo) · [Architecture](#architecture) · [Agent&nbsp;workflows](#agent-workflows)&nbsp;· [Evaluation](#evaluation) · [Recognition](#recognition) · [Quick&nbsp;start](#quick-start)
+[Product&nbsp;demo](#product-demo) · [Architecture](#architecture) · [Agent&nbsp;workflows](#agent-workflows)&nbsp;· [Evaluation](#evaluation) · [Recognition](#recognition) · [Quick&nbsp;start](#quick-start)<a name="product-demo"></a>
 
 <p>
-<a name="product-demo"></a>
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="docs/assets/readme/walkthrough-mobile-static.png">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/readme/walkthrough-static.png">
