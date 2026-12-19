@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="838" height="485" viewBox="0 0 838 485" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Agent run lifecycle</title><desc id="desc">Claim moves a queued run to running. Only publishing a report waits for approval. Active states can fail or be cancelled. An explicit retry creates a separate row.</desc>
+<rect x="0.5" y="0.5" width="837" height="484" rx="6" fill="#ffffff" stroke="#d4dee8" stroke-width="1.2"/>
+<rect x="18" y="18" width="802" height="162" rx="12" fill="#f4f7fb" stroke="#bccbda" stroke-width="1.2"/>
+<text x="36" y="46" font-size="16" fill="#40566e" font-weight="700" text-anchor="start">Nonterminal states of one run</text>
+<circle cx="46" cy="110" r="7" fill="#14283f"/>
+<polyline points="54,110 79,110" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(79 110) rotate(0)" fill="#48637d"/>
+<rect x="80.0" y="87" width="122" height="46" rx="15" fill="#ffffff" stroke="#174f90" stroke-width="1.2"/>
+<text x="141" y="116" font-size="15" fill="#174f90" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">queued</text>
+<polyline points="202,110 321,110" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(321 110) rotate(0)" fill="#48637d"/>
+<text x="262" y="96" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">60 s lease</text>
+<rect x="322.0" y="87" width="130" height="46" rx="15" fill="#ffffff" stroke="#174f90" stroke-width="1.2"/>
+<text x="387" y="116" font-size="15" fill="#174f90" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">running</text>
+<polyline points="452,110 567,110" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(567 110) rotate(0)" fill="#48637d"/>
+<text x="510" y="81" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Request</text>
+<text x="510" y="99" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">publication</text>
+<rect x="568.0" y="87" width="236" height="46" rx="15" fill="#ffffff" stroke="#174f90" stroke-width="1.2"/>
+<text x="686" y="116" font-size="15" fill="#174f90" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">waiting_for_approval</text>
+<polyline points="387,133 387,290" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(387 290) rotate(90)" fill="#48637d"/>
+<text x="397" y="212" font-size="15" fill="#40566e" font-weight="400" text-anchor="start">No publication</text>
+<text x="397" y="231" font-size="15" fill="#40566e" font-weight="400" text-anchor="start">requested</text>
+<polyline points="686,133 686,257 454,257 454,290" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(454 290) rotate(90)" fill="#48637d"/>
+<text x="698" y="212" font-size="15" fill="#40566e" font-weight="400" text-anchor="start">Message</text>
+<text x="698" y="231" font-size="15" fill="#40566e" font-weight="400" text-anchor="start">committed</text>
+<rect x="334.5" y="291" width="169" height="46" rx="15" fill="#e9f7f4" stroke="#00695e" stroke-width="1.2"/>
+<text x="419" y="320" font-size="15" fill="#00695e" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">completed</text>
+<polyline points="120,180 120,290" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(120 290) rotate(90)" fill="#48637d"/>
+<text x="130" y="212" font-size="15" fill="#40566e" font-weight="400" text-anchor="start">Check or execution</text>
+<text x="130" y="231" font-size="15" fill="#40566e" font-weight="400" text-anchor="start">failure, lease expiry</text>
+<rect x="54.0" y="291" width="132" height="46" rx="15" fill="#fff3f1" stroke="#a32e2a" stroke-width="1.2"/>
+<text x="120" y="320" font-size="15" fill="#a32e2a" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">failed</text>
+<polyline points="805,180 805,314 774,314" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(774 314) rotate(180)" fill="#48637d"/>
+<rect x="618.0" y="291" width="154" height="46" rx="15" fill="#f4f7fb" stroke="#40566e" stroke-width="1.2"/>
+<text x="695" y="320" font-size="15" fill="#40566e" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">cancelled</text>
+<text x="695" y="363" font-size="15" fill="#40566e" font-weight="400" text-anchor="middle">Cancel or reject publication</text>
+<polyline points="120,337 120,406" fill="none" stroke="#48637d" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M0 0L-9 -4.4V4.4Z" transform="translate(120 406) rotate(90)" fill="#48637d"/>
+<rect x="44" y="407" width="152" height="51" rx="12" fill="#ffffff" stroke="#174f90" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="120" y="438" font-size="15" fill="#174f90" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">queued</text>
+<text x="220" y="422" font-size="16" fill="#14283f" font-weight="700" text-anchor="start">Explicit retry creates a new row with retry_of_id.</text>
+<text x="220" y="446" font-size="15" fill="#40566e" font-weight="400" text-anchor="start">Original initiator only, failed root, fewer than three attempts.</text>
+<style>@media (prefers-color-scheme: dark) {
+[fill="#14283f"] { fill: #e6edf3 }
+[fill="#40566e"] { fill: #b4c4d5 }
+[stroke="#40566e"] { stroke: #b4c4d5 }
+[fill="#174f90"] { fill: #8ac1ff }
+[stroke="#174f90"] { stroke: #8ac1ff }
+[fill="#00695e"] { fill: #6fdfc5 }
+[stroke="#00695e"] { stroke: #6fdfc5 }
+[fill="#a32e2a"] { fill: #ffa198 }
+[stroke="#a32e2a"] { stroke: #ffa198 }
+[fill="#48637d"] { fill: #90a9c2 }
+[stroke="#48637d"] { stroke: #90a9c2 }
+[stroke="#bccbda"] { stroke: #51667d }
+[fill="#f4f7fb"] { fill: #192332 }
+[fill="#e9f7f4"] { fill: #10332f }
+[fill="#ffffff"] { fill: #101822 }
+[stroke="#d4dee8"] { stroke: #394858 }
+[fill="#fff3f1"] { fill: #412529 }
+}</style>
+</svg>

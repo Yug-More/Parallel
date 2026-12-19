@@ -16,41 +16,30 @@ Status/dependency objectives are human labels. Planner objectives preserve expli
 
 ## Run lifecycle
 
-```mermaid
-stateDiagram-v2
-    [*] --> queued
-    queued --> running: worker claims lease
-    queued --> failed: membership, dependency or delegate failure
-    running --> completed: save read-only outcome
-    running --> waiting_for_approval: save outcome and exact publication request
-    running --> failed: timeout, context change or computation failure
-    queued --> cancelled: human cancels
-    running --> cancelled: human cancels and discards late result
-    waiting_for_approval --> cancelled: rejection or cancellation
-    waiting_for_approval --> failed: expiry or invalid execution authority
-    waiting_for_approval --> completed: approved publication committed
-    failed --> [*]
-    completed --> [*]
-    cancelled --> [*]
-```
+![A queued run becomes running under a lease. Only report publication uses waiting_for_approval. Completed, failed and cancelled end an attempt. A retry creates a separate row.](assets/readme/run-states.svg)
+
+[Open the state machine](assets/readme/run-states.svg) · [Transition guards](../backend/orchestration.py) · [Cancel and retry endpoints](../backend/api/agents.py)
+
+The enclosure groups nonterminal states. A worker can fail a queued run before a claim if membership, task scope, evidence or delegation checks fail. A claim sets `running` and a 60-second lease in one transaction. A worker recovering an expired lease records `failed`. It leaves retry to the initiator. The dashed edge creates a new row linked by `retry_of_id` and never reopens the old attempt.
+
+The initiator or owner can cancel a nonterminal root and its unfinished children. A late computation cannot overwrite a cancellation or changed lease. Only an original initiator may retry a failed root, up to three attempts total.
+
+A report request uses `waiting_for_approval`. Publication completes the run, rejection cancels it, and expiry or failed execution checks can fail it. Task proposals have [their own lifecycle](#delivery-sequence). A completed run can still have a pending task proposal.
 
 ### Queue and delegation
 
 `POST /workspaces/{w}/runs` accepts a known `agent_type`, objective (up to 1,000 characters), optional task, up to 30 `input_refs`, a `publish` flag, and `idempotency_key` (8–100 characters). Repeating the same key and payload returns the same run; changing the payload with that key returns 409. Keys are unique per workspace and initiator. The UI preserves a request key across a failed response retry.
 
-The coordinator creates two queued children and records its plan atomically. Children run before composition; completion is never inferred from queue insertion. Child failures/cancellation fail the coordinator. Delegation is fixed and bounded, with no user-defined graph or recursive agent chain.
+The API commits the coordinator, its plan and two queued children atomically. Children run before composition; completion is never inferred from queue insertion. Child failures/cancellation fail the coordinator. Delegation is fixed and bounded, with no user-defined graph or recursive agent chain.
 
-```mermaid
-flowchart LR
-    Human[Human objective and optional task] --> Gate[Check task and prerequisites]
-    Gate --> Plan[Persist handoff plan]
-    Plan --> Status[Status child]
-    Plan --> Graph[Dependency child]
-    Status --> Compose[Verify consistent context]
-    Graph --> Compose
-    Compose --> Outcome[Persist handoff outcome]
-    Outcome --> Review[Human inspects evidence]
-```
+<p>
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/readme/intelligent-workflows-mobile.svg">
+  <img src="assets/readme/intelligent-workflows.svg" alt="The Handoff parent waits for Status and Dependencies. Delivery waits for Plan and Research. Parents compose only compatible completed child results.">
+</picture>
+</p>
+
+The bars show fixed delegation and a join. They do not require simultaneous execution. [`create_run` and `run_once`](../backend/orchestration.py) save the plan and wait for child outcomes respectively. The parent stays queued while a child has unfinished work.
 
 A task-associated status/handoff run requires an active unfinished task that is not explicitly blocked and whose prerequisites are Done. Dependency analysis may inspect blocked work. The worker checks again before computing and before committing. A task change during computation invalidates the result. Reports never change task status, assignment, or decision acceptance.
 
@@ -78,7 +67,7 @@ Cancellation is available to the initiator/current owner and cancels pending chi
 
 A workspace may have at most 100 outstanding run records (including children; a handoff needs three available slots). The worker snapshots at most 500 total tasks, 200 accepted decisions, 2,500 dependency edges and the explicit source references. It fails with `scope_limit_exceeded` rather than claiming a complete report over a truncated graph. The UI's task/prerequisite selectors offer bounded recent candidates; APIs accept any authorized eligible task.
 
-Fingerprints include task versions, status, assignment, archival, accepted decisions, dependency edges and explicit source text. Related changes require a new run/retry. Child and parent fingerprints must match; ongoing editing can intentionally cause `context_changed`. Outcomes are historical as-of snapshots, not perpetually current truth. Unlinked conversation text is outside these contracts' computation scope.
+Fingerprints include task versions, status, assignment, archival, accepted decisions, dependency edges and explicit source text. Related changes require a new run/retry. Child and parent fingerprints must match; ongoing editing can intentionally cause `context_changed`. Outcomes are historical as-of snapshots, not perpetually current truth. The original three contracts use explicit message references. Plan, Research and Delivery can also retrieve matching workspace messages and bind the selected knowledge and epoch to the fingerprint.
 
 ## Approval and exact publication
 
@@ -116,27 +105,28 @@ Three additional identities preserve the original contracts:
 
 - **`local.plan.v1`** analyzes the existing dependency graph/blockers and accepted decisions, splits up to five explicit semicolon/newline-separated objective steps into task titles, skips existing active titles and proposes a sequential task plan with evidence references. It does not invent a software implementation or claim general-language planning.
 - **`local.research.v1`** retrieves up to eight authorized native/document/import sources and prior decision/document revisions using objective terms, returns cited excerpts with current/historical labels and abstains without matches. It excludes self-generated activity/assistant messages from automatic research to avoid self-referential context changes. Explicit original source references retain the original native source types.
-- **`local.delivery.v1`** persists a fixed plan with planner/research children and composes their reports only when fingerprints match. Its root creates one native proposal; child runs do not independently create duplicate proposals.
+- **`local.delivery.v1`** persists a fixed plan with planner/research children and composes their reports only when fingerprints match. Only a top-level planner or Delivery run persists a proposal, and only if the planner found new tasks.
 
 These contracts remain deterministic and have no model/tools/external calls. The separate public connector fills imported records; local agents read only the authorized stored snapshot. Optional model answers are a separate API, not a hidden model-agent capability.
 
-`GET /workspaces/{w}/action-proposals` exposes recent exact plans and receipts. An owner approves/rejects with the displayed payload hash. Before execution, `actions.py` checks initiating membership, current owner, expiry, run state, context/epoch and exact recomputed plan/hash. It creates one to five To do/unassigned/medium tasks and their sequential prerequisites in the same transaction as the unique resource receipt and activity. The legacy `publish_report` action/constraint remains separate.
+## Delivery sequence
 
-```mermaid
-stateDiagram-v2
-    [*] --> pending: root saves exact task plan
-    pending --> approved: current owner approves hash
-    pending --> rejected: current owner rejects
-    pending --> expired: deadline passes
-    approved --> executed: revalidate and commit resources plus receipt
-    approved --> failed: changed context or authority
-    executed --> [*]
-    rejected --> [*]
-    expired --> [*]
-    failed --> [*]
-```
+This example follows the same owner from run request to receipt. It uses a new idempotency key, two explicit steps and `publish=false`. The solid arrows are calls or writes. Dashed arrows show responses. The loop shows one possible processing order.
 
-A Completed planner/coordinator means its computation completed. Pending proposals and Approved proposals have not created tasks; only Executed carries actual task IDs. Created tasks are unfinished work. Any task/decision/context change before execution can fail the entire proposal without partial resources. After execution, another proposal must be computed from the new context.
+![Owner requests Delivery. API queues three runs. Worker claims each and commits a proposal. Owner approves its hash. Worker locks, revalidates and commits two linked tasks and the receipt.](assets/readme/approval-sequence.svg)
+
+[Open the sequence](assets/readme/approval-sequence.svg) · [React review](../parallel-frontend/src/components/NativeActions.jsx) · [Proposal endpoint](../backend/api/actions.py) · [Executor](../backend/actions.py)
+
+| Boundary | Durable result | What can stop it |
+| --- | --- | --- |
+| Member calls `POST /workspaces/{w}/runs` | The API commits the queued parent, planner, researcher and events together. | Session or membership failure prevents admission. A reused key with changed input returns 409. |
+| Worker processes eligible runs | Each claim commits before computation. A second locked transaction checks lease, membership, fingerprint and knowledge epoch. The parent combines matching child results. | An expired lease fails the attempt. A replaced token discards the late result. Different child contexts prevent composition. |
+| Root saves the outcome | With new steps, the same commit saves a pending `create_task_plan`, the run ID, context fingerprint, exact plan, digest and 24-hour expiry. | No new steps means no proposal. A child never creates a proposal row. |
+| Owner reviews `GET /workspaces/{w}/action-proposals` and posts the hash to `/{proposal_id}/approve` under that resource | The API locks and records the current owner’s approval. It creates no tasks. | Rejection ends the proposal. Wrong owner, changed hash, hidden evidence, expired or already answered proposals cannot be approved. |
+| Worker polls approved plans | `execute_once` locks and refreshes the proposal. It rechecks owner, initiator, expiry, run state, visibility, context and recomputed payload. One commit records the tasks, requested edges, receipt, activity and run event. | Invalid checks prevent task creation. A second worker sees the terminal state when it refreshes. |
+| Browser polls again | The receipt identifies the proposal, digest, approver and created task IDs and versions. | Later evidence revocation can hide the proposal body. The tasks remain native project records. |
+
+A plan creates one to five unassigned, medium-priority To do tasks. Explicit steps are sequential. The separate GitHub triage rule proposes independent tasks. The worker accepts a source run in `completed` or `waiting_for_approval`. If the user also requested report publication, that review remains separate. Rejecting publication cancels a still-pending or approved task proposal for the run. It does not undo a committed receipt.
 
 Document/import changes advance a conservative knowledge epoch. Stale run contexts/outcomes and publication content/messages become unavailable across APIs/search/model context. Native task-plan payloads are also hidden after knowledge change, and execution rejects them. Existing human-authored native text and resource receipts remain. See [Integrations](INTEGRATIONS.md) for the privacy boundary and [Operations](OPERATIONS.md) for health, recovery and scheduling limits.
 

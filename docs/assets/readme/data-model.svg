@@ -1,0 +1,251 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="838" height="1092" viewBox="0 0 838 1092" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Selected SQLAlchemy relationships</title><desc id="desc">Crow's feet mark many, circles mark optional, bars mark one. Task receipts are JSON. Publication approvals reference messages. Parent and retry references point to agent_runs.</desc>
+<rect x="0.5" y="0.5" width="837" height="1091" rx="6" fill="#ffffff" stroke="#d4dee8" stroke-width="1.2"/>
+<text x="18" y="30" font-size="17" fill="#174f90" font-weight="700" text-anchor="start">Membership and messages</text>
+<rect x="18" y="46" width="205" height="61" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="18" y="46" width="205" height="31" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="120.5" y="67" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">users</text>
+<text x="29" y="99" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK id</text>
+<rect x="290" y="46" width="258" height="83" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="290" y="46" width="258" height="31" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="419.0" y="67" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">workspace_memberships</text>
+<text x="301" y="99" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK FK workspace_id</text>
+<text x="301" y="121" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK FK user_id</text>
+<rect x="615" y="46" width="205" height="83" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="615" y="46" width="205" height="31" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="717.5" y="67" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">workspaces</text>
+<text x="626" y="99" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK id</text>
+<text x="626" y="121" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">FK owner_id</text>
+<polyline points="223,89 290,89" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="231,81 231,97" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="237,81 237,97" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="290,81 275,89 290,97" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<circle cx="269" cy="89" r="5" fill="#48637d"/>
+<circle cx="269" cy="89" r="3.5" fill="#ffffff"/>
+<polyline points="548,89 615,89" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="548,81 563,89 548,97" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<circle cx="569" cy="89" r="5" fill="#48637d"/>
+<circle cx="569" cy="89" r="3.5" fill="#ffffff"/>
+<polyline points="607,81 607,97" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="601,81 601,97" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<rect x="18" y="146" width="205" height="61" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="18" y="146" width="205" height="31" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="120.5" y="167" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">users</text>
+<text x="29" y="199" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK id</text>
+<rect x="290" y="146" width="258" height="83" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="290" y="146" width="258" height="31" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="419.0" y="167" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">messages</text>
+<text x="301" y="199" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK id</text>
+<text x="301" y="221" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">FK user_id, workspace_id</text>
+<rect x="615" y="146" width="205" height="61" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="615" y="146" width="205" height="31" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="717.5" y="167" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">workspaces</text>
+<text x="626" y="199" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK id</text>
+<polyline points="223,188 290,188" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="231,180 231,196" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="237,180 237,196" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="290,180 275,188 290,196" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<circle cx="269" cy="188" r="5" fill="#48637d"/>
+<circle cx="269" cy="188" r="3.5" fill="#ffffff"/>
+<polyline points="548,188 615,188" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="548,180 563,188 548,196" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<circle cx="569" cy="188" r="5" fill="#48637d"/>
+<circle cx="569" cy="188" r="3.5" fill="#ffffff"/>
+<polyline points="607,180 607,196" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="601,180 601,196" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<text x="18" y="261" font-size="17" fill="#174f90" font-weight="700" text-anchor="start">Task graph, decision history and document passages</text>
+<rect x="18" y="277" width="205" height="61" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="18" y="277" width="205" height="31" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="120.5" y="298" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">workspaces</text>
+<text x="29" y="330" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK id</text>
+<rect x="290" y="277" width="258" height="105" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="290" y="277" width="258" height="31" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="419.0" y="298" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">tasks</text>
+<text x="301" y="330" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK id</text>
+<text x="301" y="352" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">FK workspace_id</text>
+<text x="301" y="374" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">UQ workspace_id, id</text>
+<rect x="615" y="277" width="205" height="105" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="615" y="277" width="205" height="31" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="717.5" y="298" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">task_dependencies</text>
+<text x="626" y="330" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK workspace_id</text>
+<text x="626" y="352" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK task_id</text>
+<text x="626" y="374" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK depends_on_id</text>
+<polyline points="223,321 290,321" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="231,313 231,329" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="237,313 237,329" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="290,313 275,321 290,329" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<circle cx="269" cy="321" r="5" fill="#48637d"/>
+<circle cx="269" cy="321" r="3.5" fill="#ffffff"/>
+<polyline points="548,326 615,326" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="556,318 556,334" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="562,318 562,334" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="615,318 600,326 615,334" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<circle cx="594" cy="326" r="5" fill="#48637d"/>
+<circle cx="594" cy="326" r="3.5" fill="#ffffff"/>
+<polyline points="548,365 615,365" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="556,357 556,373" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="562,357 562,373" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="615,357 600,365 615,373" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<circle cx="594" cy="365" r="5" fill="#48637d"/>
+<circle cx="594" cy="365" r="3.5" fill="#ffffff"/>
+<rect x="18" y="400" width="205" height="83" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="18" y="400" width="205" height="31" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="120.5" y="421" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">decisions</text>
+<text x="29" y="453" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK id</text>
+<text x="29" y="475" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">FK workspace_id</text>
+<rect x="290" y="400" width="258" height="105" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="290" y="400" width="258" height="31" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="419.0" y="421" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">decision_revisions</text>
+<text x="301" y="453" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK decision_id, version</text>
+<text x="301" y="475" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">FK workspace_id,</text>
+<text x="301" y="497" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">   decision_id</text>
+<rect x="615" y="400" width="205" height="127" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="615" y="400" width="205" height="31" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="717.5" y="421" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">decision_sources</text>
+<text x="626" y="453" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK workspace_id,</text>
+<text x="626" y="475" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">   decision_id,</text>
+<text x="626" y="497" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">   revision, kind,</text>
+<text x="626" y="519" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">   source_id</text>
+<polyline points="223,459 290,459" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="231,451 231,467" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="237,451 237,467" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="290,451 275,459 290,467" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<circle cx="269" cy="459" r="5" fill="#48637d"/>
+<circle cx="269" cy="459" r="3.5" fill="#ffffff"/>
+<polyline points="548,459 615,459" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="556,451 556,467" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="562,451 562,467" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="615,451 600,459 615,467" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<circle cx="594" cy="459" r="5" fill="#48637d"/>
+<circle cx="594" cy="459" r="3.5" fill="#ffffff"/>
+<rect x="18" y="546" width="205" height="83" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="18" y="546" width="205" height="31" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="120.5" y="567" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">documents</text>
+<text x="29" y="599" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK id</text>
+<text x="29" y="621" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">FK workspace_id</text>
+<rect x="290" y="546" width="258" height="105" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="290" y="546" width="258" height="31" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="419.0" y="567" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">document_revisions</text>
+<text x="301" y="599" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK id</text>
+<text x="301" y="621" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">FK workspace_id,</text>
+<text x="301" y="643" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">   document_id</text>
+<rect x="615" y="546" width="205" height="105" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="615" y="546" width="205" height="31" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="717.5" y="567" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">document_passages</text>
+<text x="626" y="599" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK id</text>
+<text x="626" y="621" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">FK workspace_id,</text>
+<text x="626" y="643" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">   revision_id</text>
+<polyline points="223,602 290,602" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="231,594 231,610" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="237,594 237,610" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="290,594 275,602 290,610" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<circle cx="269" cy="602" r="5" fill="#48637d"/>
+<circle cx="269" cy="602" r="3.5" fill="#ffffff"/>
+<polyline points="548,602 615,602" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="556,594 556,610" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="562,594 562,610" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="615,594 600,602 615,610" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<circle cx="594" cy="602" r="5" fill="#48637d"/>
+<circle cx="594" cy="602" r="3.5" fill="#ffffff"/>
+<text x="18" y="682" font-size="17" fill="#174f90" font-weight="700" text-anchor="start">Run records and two independent approval paths</text>
+<rect x="18" y="700" width="205" height="61" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="18" y="700" width="205" height="31" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="120.5" y="721" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">workspaces</text>
+<text x="29" y="753" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK id</text>
+<rect x="290" y="700" width="258" height="171" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="290" y="700" width="258" height="31" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="419.0" y="721" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">agent_runs</text>
+<text x="301" y="753" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK id</text>
+<text x="301" y="775" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">FK workspace_id</text>
+<text x="301" y="797" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">FK initiator_id</text>
+<text x="301" y="819" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">FK parent_id ?</text>
+<text x="301" y="841" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">FK retry_of_id ? UQ</text>
+<text x="301" y="863" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">FK task_id ?</text>
+<rect x="615" y="700" width="205" height="105" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="615" y="700" width="205" height="31" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="717.5" y="721" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">run_events</text>
+<text x="626" y="753" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK id</text>
+<text x="626" y="775" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">FK workspace_id,</text>
+<text x="626" y="797" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">   run_id</text>
+<polyline points="223,747 290,747" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="231,739 231,755" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="237,739 237,755" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="290,739 275,747 290,755" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<circle cx="269" cy="747" r="5" fill="#48637d"/>
+<circle cx="269" cy="747" r="3.5" fill="#ffffff"/>
+<polyline points="548,747 615,747" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="556,739 556,755" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="562,739 562,755" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="615,739 600,747 615,755" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<circle cx="594" cy="747" r="5" fill="#48637d"/>
+<circle cx="594" cy="747" r="3.5" fill="#ffffff"/>
+<rect x="18" y="797" width="205" height="83" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="18" y="797" width="205" height="31" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="120.5" y="818" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">agent_runs</text>
+<text x="29" y="850" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK id</text>
+<text x="29" y="872" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">FK workspace_id</text>
+<polyline points="223,819 290,819" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="231,811 231,827" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<circle cx="244" cy="819" r="5" fill="#48637d"/>
+<circle cx="244" cy="819" r="3.5" fill="#ffffff"/>
+<polyline points="290,811 275,819 290,827" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<circle cx="269" cy="819" r="5" fill="#48637d"/>
+<circle cx="269" cy="819" r="3.5" fill="#ffffff"/>
+<polyline points="223,850 290,850" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="231,842 231,858" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<circle cx="244" cy="850" r="5" fill="#48637d"/>
+<circle cx="244" cy="850" r="3.5" fill="#ffffff"/>
+<polyline points="282,842 282,858" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<circle cx="269" cy="850" r="5" fill="#48637d"/>
+<circle cx="269" cy="850" r="3.5" fill="#ffffff"/>
+<rect x="615" y="826" width="205" height="105" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="615" y="826" width="205" height="31" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="717.5" y="847" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">action_proposals</text>
+<text x="626" y="879" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK id</text>
+<text x="626" y="901" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">FK run_id UQ</text>
+<text x="626" y="923" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">   receipt JSON</text>
+<polyline points="548,850 615,850" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="556,842 556,858" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="562,842 562,858" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="607,842 607,858" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<circle cx="594" cy="850" r="5" fill="#48637d"/>
+<circle cx="594" cy="850" r="3.5" fill="#ffffff"/>
+<rect x="18" y="946" width="205" height="61" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="18" y="946" width="205" height="31" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="120.5" y="967" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">agent_runs</text>
+<text x="29" y="999" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK id</text>
+<rect x="290" y="946" width="258" height="105" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="290" y="946" width="258" height="31" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="419.0" y="967" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">approvals</text>
+<text x="301" y="999" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK id</text>
+<text x="301" y="1021" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">FK run_id UQ</text>
+<text x="301" y="1043" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">FK message_id ? UQ</text>
+<rect x="615" y="946" width="205" height="61" rx="4" fill="#ffffff" stroke="#48637d" stroke-width="1.2"/>
+<rect x="615" y="946" width="205" height="31" rx="2" fill="#14283f" stroke="#14283f" stroke-width="1.2"/>
+<text x="717.5" y="967" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">messages</text>
+<text x="626" y="999" font-size="14" fill="#14283f" font-weight="400" text-anchor="start" font-family="Menlo, Consolas, monospace">PK id</text>
+<polyline points="223,989 290,989" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="231,981 231,997" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="237,981 237,997" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="282,981 282,997" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<circle cx="269" cy="989" r="5" fill="#48637d"/>
+<circle cx="269" cy="989" r="3.5" fill="#ffffff"/>
+<polyline points="548,989 615,989" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<polyline points="556,981 556,997" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<circle cx="569" cy="989" r="5" fill="#48637d"/>
+<circle cx="569" cy="989" r="3.5" fill="#ffffff"/>
+<polyline points="607,981 607,997" fill="none" stroke="#48637d" stroke-width="1.6"/>
+<circle cx="594" cy="989" r="5" fill="#48637d"/>
+<circle cx="594" cy="989" r="3.5" fill="#ffffff"/>
+<text x="419" y="1077" font-size="14" fill="#40566e" font-weight="400" text-anchor="middle">Selected keys   ·   PK primary   /   FK foreign   /   UQ unique   /   ? nullable   ·   repeated names refer to one table</text>
+<style>@media (prefers-color-scheme: dark) {
+[fill="#14283f"] { fill: #e6edf3 }
+[stroke="#14283f"] { stroke: #e6edf3 }
+[fill="#40566e"] { fill: #b4c4d5 }
+[fill="#174f90"] { fill: #8ac1ff }
+[fill="#48637d"] { fill: #90a9c2 }
+[stroke="#48637d"] { stroke: #90a9c2 }
+[fill="#ffffff"] { fill: #101822 }
+[stroke="#d4dee8"] { stroke: #394858 }
+}</style>
+</svg>

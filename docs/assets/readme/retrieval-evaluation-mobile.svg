@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="404" viewBox="0 0 360 404" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Frozen retrieval evaluation</title><desc id="desc">Scores from zero to one on the same 40 cases. Mean reciprocal rank includes only the 32 answerable cases. Values are rounded to three decimals.</desc>
+<rect x="0.5" y="0.5" width="359" height="403" rx="6" fill="#ffffff" stroke="#d4dee8" stroke-width="1.2"/>
+<text x="16" y="32" font-size="16" fill="#174f90" font-weight="700" text-anchor="start">Macro recall@5   (n = 40)</text>
+<polyline points="136.0,51 136.0,171" fill="none" stroke="#bccbda" stroke-width="1"/>
+<text x="136.0" y="192" font-size="13" fill="#40566e" font-weight="400" text-anchor="middle">0</text>
+<polyline points="172.25,51 172.25,171" fill="none" stroke="#bccbda" stroke-width="1"/>
+<text x="172.25" y="192" font-size="13" fill="#40566e" font-weight="400" text-anchor="middle">0.25</text>
+<polyline points="208.5,51 208.5,171" fill="none" stroke="#bccbda" stroke-width="1"/>
+<text x="208.5" y="192" font-size="13" fill="#40566e" font-weight="400" text-anchor="middle">0.5</text>
+<polyline points="244.75,51 244.75,171" fill="none" stroke="#bccbda" stroke-width="1"/>
+<text x="244.75" y="192" font-size="13" fill="#40566e" font-weight="400" text-anchor="middle">0.75</text>
+<polyline points="281.0,51 281.0,171" fill="none" stroke="#bccbda" stroke-width="1"/>
+<text x="281.0" y="192" font-size="13" fill="#40566e" font-weight="400" text-anchor="middle">1</text>
+<polyline points="136,171 281,171" fill="none" stroke="#48637d" stroke-width="1"/>
+<text x="15" y="71.0" font-size="14" fill="#14283f" font-weight="400" text-anchor="start">Legacy</text>
+<polyline points="136,66.0 259.25,66.0" fill="none" stroke="#174f90" stroke-width="2"/>
+<circle cx="259.25" cy="66.0" r="5.5" fill="#174f90"/>
+<text x="342" y="71.0" font-size="15" fill="#14283f" font-weight="400" text-anchor="end" font-family="Menlo, Consolas, monospace">0.850</text>
+<text x="15" y="101.0" font-size="14" fill="#14283f" font-weight="700" text-anchor="start">Coverage</text>
+<polyline points="136,96.0 266.5,96.0" fill="none" stroke="#174f90" stroke-width="2"/>
+<circle cx="266.5" cy="96.0" r="5.5" fill="#174f90"/>
+<circle cx="266.5" cy="96.0" r="2" fill="#ffffff"/>
+<text x="342" y="101.0" font-size="15" fill="#14283f" font-weight="700" text-anchor="end" font-family="Menlo, Consolas, monospace">0.900</text>
+<text x="15" y="131.0" font-size="14" fill="#14283f" font-weight="400" text-anchor="start">Focused</text>
+<polyline points="136,126.0 266.5,126.0" fill="none" stroke="#174f90" stroke-width="2"/>
+<circle cx="266.5" cy="126.0" r="5.5" fill="#174f90"/>
+<text x="342" y="131.0" font-size="15" fill="#14283f" font-weight="400" text-anchor="end" font-family="Menlo, Consolas, monospace">0.900</text>
+<text x="15" y="161.0" font-size="14" fill="#14283f" font-weight="400" text-anchor="start">Character hybrid</text>
+<polyline points="136,156.0 252.0,156.0" fill="none" stroke="#174f90" stroke-width="2"/>
+<circle cx="252.0" cy="156.0" r="5.5" fill="#174f90"/>
+<text x="342" y="161.0" font-size="15" fill="#14283f" font-weight="400" text-anchor="end" font-family="Menlo, Consolas, monospace">0.800</text>
+<text x="16" y="228" font-size="16" fill="#00695e" font-weight="700" text-anchor="start">MRR   (n = 32)</text>
+<polyline points="136.0,247 136.0,367" fill="none" stroke="#bccbda" stroke-width="1"/>
+<text x="136.0" y="388" font-size="13" fill="#40566e" font-weight="400" text-anchor="middle">0</text>
+<polyline points="172.25,247 172.25,367" fill="none" stroke="#bccbda" stroke-width="1"/>
+<text x="172.25" y="388" font-size="13" fill="#40566e" font-weight="400" text-anchor="middle">0.25</text>
+<polyline points="208.5,247 208.5,367" fill="none" stroke="#bccbda" stroke-width="1"/>
+<text x="208.5" y="388" font-size="13" fill="#40566e" font-weight="400" text-anchor="middle">0.5</text>
+<polyline points="244.75,247 244.75,367" fill="none" stroke="#bccbda" stroke-width="1"/>
+<text x="244.75" y="388" font-size="13" fill="#40566e" font-weight="400" text-anchor="middle">0.75</text>
+<polyline points="281.0,247 281.0,367" fill="none" stroke="#bccbda" stroke-width="1"/>
+<text x="281.0" y="388" font-size="13" fill="#40566e" font-weight="400" text-anchor="middle">1</text>
+<polyline points="136,367 281,367" fill="none" stroke="#48637d" stroke-width="1"/>
+<text x="15" y="267.0" font-size="14" fill="#14283f" font-weight="400" text-anchor="start">Legacy</text>
+<polyline points="136,262.0 247.77083333333334,262.0" fill="none" stroke="#00695e" stroke-width="2"/>
+<circle cx="247.771" cy="262.0" r="5.5" fill="#00695e"/>
+<text x="342" y="267.0" font-size="15" fill="#14283f" font-weight="400" text-anchor="end" font-family="Menlo, Consolas, monospace">0.771</text>
+<text x="15" y="297.0" font-size="14" fill="#14283f" font-weight="700" text-anchor="start">Coverage</text>
+<polyline points="136,292.0 254.56770833333334,292.0" fill="none" stroke="#00695e" stroke-width="2"/>
+<circle cx="254.568" cy="292.0" r="5.5" fill="#00695e"/>
+<circle cx="254.568" cy="292.0" r="2" fill="#ffffff"/>
+<text x="342" y="297.0" font-size="15" fill="#14283f" font-weight="700" text-anchor="end" font-family="Menlo, Consolas, monospace">0.818</text>
+<text x="15" y="327.0" font-size="14" fill="#14283f" font-weight="400" text-anchor="start">Focused</text>
+<polyline points="136,322.0 257.58854166666663,322.0" fill="none" stroke="#00695e" stroke-width="2"/>
+<circle cx="257.589" cy="322.0" r="5.5" fill="#00695e"/>
+<text x="342" y="327.0" font-size="15" fill="#14283f" font-weight="400" text-anchor="end" font-family="Menlo, Consolas, monospace">0.839</text>
+<text x="15" y="357.0" font-size="14" fill="#14283f" font-weight="400" text-anchor="start">Character hybrid</text>
+<polyline points="136,352.0 241.125,352.0" fill="none" stroke="#00695e" stroke-width="2"/>
+<circle cx="241.125" cy="352.0" r="5.5" fill="#00695e"/>
+<text x="342" y="357.0" font-size="15" fill="#14283f" font-weight="400" text-anchor="end" font-family="Menlo, Consolas, monospace">0.725</text>
+<style>@media (prefers-color-scheme: dark) {
+[fill="#14283f"] { fill: #e6edf3 }
+[fill="#40566e"] { fill: #b4c4d5 }
+[fill="#174f90"] { fill: #8ac1ff }
+[stroke="#174f90"] { stroke: #8ac1ff }
+[fill="#00695e"] { fill: #6fdfc5 }
+[stroke="#00695e"] { stroke: #6fdfc5 }
+[stroke="#48637d"] { stroke: #90a9c2 }
+[stroke="#bccbda"] { stroke: #51667d }
+[fill="#ffffff"] { fill: #101822 }
+[stroke="#d4dee8"] { stroke: #394858 }
+}</style>
+</svg>
